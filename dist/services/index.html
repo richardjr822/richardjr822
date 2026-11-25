@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- viewport-fit=cover: without it every env(safe-area-inset-*) the phone
+         shell pads with is 0. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+    <!-- Primary SEO -->
+    <title>Services - GoHighLevel Automation, Funnels and CRM | Kenneth Villar</title>
+    <meta
+      name="description"
+      content="GoHighLevel automation, AI-assisted funnels, CRM setup, websites and small apps for coaches and agencies."
+    />
+    <meta name="author" content="Kenneth Villar" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <!-- The browser bar takes the page colour (--cream per theme); the inline
+         theme script below and lib/theme.ts keep it in step with the toggle.
+         Literal hex here only because this runs before any stylesheet loads. -->
+    <meta name="theme-color" content="#F4F4ED" />
+    <link rel="canonical" href="https://portfolio.brewedops.cloud/services" />
+
+    <!-- Icons -->
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <link rel="apple-touch-icon" href="/logo.png" />
+
+    <!-- Security (browser-honored meta; the strong headers are set by Nginx in production) -->
+    <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+
+    <!-- Preload critical above-the-fold image so LCP candidate downloads with the HTML.
+         kenneth-portrait is the rail headshot, above the fold on every desktop route. -->
+    <link rel="preload" as="image" href="/home/rail-avatar.webp" fetchpriority="high" media="(min-width: 1100px)" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="BrewedOps - Kenneth Villar" />
+    <meta property="og:url" content="https://portfolio.brewedops.cloud/services" />
+    <meta
+      property="og:title"
+      content="Services - GoHighLevel Automation, Funnels and CRM | Kenneth Villar"
+    />
+    <meta
+      property="og:description"
+      content="GoHighLevel automation, AI-assisted funnels, CRM setup, websites and small apps for coaches and agencies."
+    />
+    <meta property="og:image" content="https://portfolio.brewedops.cloud/me.png" />
+    <meta property="og:image:alt" content="Portrait of Kenneth Villar - Aspiring AI Engineer and AI Native Builder" />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Services - GoHighLevel Automation, Funnels and CRM | Kenneth Villar"
+    />
+    <meta
+      name="twitter:description"
+      content="GoHighLevel automation, AI-assisted funnels, CRM setup, websites and small apps for coaches and agencies."
+    />
+    <meta name="twitter:image" content="https://portfolio.brewedops.cloud/me.png" />
+    <meta name="twitter:image:alt" content="Portrait of Kenneth Villar" />
+
+    <!-- Structured data: Person + ProfessionalService -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": "https://portfolio.brewedops.cloud/#kenneth",
+          "name": "Kenneth Villar",
+          "url": "https://portfolio.brewedops.cloud/",
+          "image": "https://portfolio.brewedops.cloud/me.png",
+          "jobTitle": "Aspiring AI Engineer and AI Native Builder",
+          "description": "Aspiring AI Engineer and AI Native Builder with 11 years of customer support experience. Builds GHL automations, funnels, CRM systems, and AI workflows with Claude Code.",
+          "email": "mailto:kvillarmain@gmail.com",
+          "knowsAbout": [
+            "GoHighLevel",
+            "Marketing Automation",
+            "CRM Systems",
+            "Sales Funnels",
+            "AI Workflows",
+            "Claude Code",
+            "Customer Support",
+            "Vibe Coding",
+            "Python",
+            "AI Agents",
+            "RAG Chatbots"
+          ],
+          "sameAs": [
+            "https://www.facebook.com/BrewedOpsHL",
+            "https://www.linkedin.com/in/kenneth-villar-10a05734a/",
+            "https://discord.com/users/kapedlvnglgnd"
+          ],
+          "worksFor": { "@id": "https://portfolio.brewedops.cloud/#brewedops" }
+        },
+        {
+          "@type": "ProfessionalService",
+          "@id": "https://portfolio.brewedops.cloud/#brewedops",
+          "name": "BrewedOps",
+          "url": "https://brewedops.com",
+          "logo": "https://portfolio.brewedops.cloud/logo.png",
+          "image": "https://portfolio.brewedops.cloud/logo.png",
+          "description": "GoHighLevel automation, funnel builds, CRM systems, virtual assistance, and AI-assisted web development for coaches and agencies.",
+          "founder": { "@id": "https://portfolio.brewedops.cloud/#kenneth" },
+          "areaServed": "Worldwide",
+          "serviceType": [
+            "GoHighLevel Automation",
+            "Funnel Design",
+            "CRM Setup",
+            "Virtual Assistance",
+            "Web Development",
+            "AI Workflow Engineering"
+          ],
+          "sameAs": [
+            "https://www.facebook.com/BrewedOpsHL",
+            "https://www.linkedin.com/in/kenneth-villar-10a05734a/"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://portfolio.brewedops.cloud/#website",
+          "url": "https://portfolio.brewedops.cloud/",
+          "name": "Kenneth Villar - BrewedOps Portfolio",
+          "publisher": { "@id": "https://portfolio.brewedops.cloud/#kenneth" },
+          "inLanguage": "en-US"
+        }
+      ]
+    }
+    </script>
+    <!-- The static copy in #root is for crawlers without JS. React clears it on boot. -->
+    <style>html.js .prerender { display: none; }</style>
+    <script>document.documentElement.classList.add('js');</script>
+    <!-- Theme before first paint: no flash of the wrong palette. A saved choice
+         wins; with none, phones (below the 1100px shell) open dark and the
+         desktop opens light. -->
+    <script>
+      (function () {
+        var phone = window.matchMedia('(max-width: 1099px)').matches;
+        var saved = null;
+        try { saved = localStorage.getItem('kv-theme'); } catch (e) {}
+        document.documentElement.dataset.theme =
+          saved === 'dark' || saved === 'light' ? saved : phone ? 'dark' : 'light';
+        if (document.documentElement.dataset.theme === 'dark') {
+          var bar = document.querySelector('meta[name="theme-color"]');
+          if (bar) bar.setAttribute('content', '#12100E');
+        }
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-CvOJdkkm.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-DQfYgN2y.css">
+  </head>
+  <body>
+    <div id="root"><div class="prerender"><header><p><a href="/">Kenneth Villar</a></p><nav aria-label="Pages"><ul><li><a href="/">Home</a></li><li><a href="/projects">Projects</a></li><li><a href="/services">Services</a></li><li><a href="/kape-tools">Kape Tools</a></li><li><a href="/testimonials">Testimonials</a></li><li><a href="/about">About</a></li><li><a href="/contact">FAQs / Contact</a></li><li><a href="/resources">Free resources / Courses</a></li></ul></nav></header>
+<main>
+<p>Services</p>
+<h1>Automation, CRM, funnels, sites and AI agents.</h1>
+<p>What I build, how it works, and what you get.</p>
+<p>The Brewed Method</p>
+<h2>Catch. Brew. Pour.Always in that order.</h2>
+<p>Do the three steps in order and sales happen on their own.</p>
+<ol>
+<li>01 Catch. Every lead gets saved. No one slips through. Forms / DMs / Ads / Referrals</li>
+<li>02 Brew. The system follows up for you, for as long as it takes. Tags / Emails / Texts</li>
+<li>03 Pour. Ready-to-buy people land in your calendar. You just show up. Calendar / Inbox / CRM</li>
+</ol>
+<h2>What I can do for you.</h2>
+<p>Pick one or stack a few.</p>
+<ul>
+<li>AI-assisted Funnels Pages that turn visitors into leads. Built to convert Fast pages people finish Checkout that just works Lives in GHL or on its own</li>
+<li>GHL Automation Follow-up that runs on its own. Runs 24/7 Messages send themselves Leads move on their own AI does the busywork</li>
+<li>CRM Setup A CRM your team will actually use. Easy to use Every contact easy to find A pipeline that fits how you sell New clients set up without you</li>
+<li>Website Fast, custom, and yours to keep. You own the code Loads fast on every device Connects to your GHL Code you can take anywhere</li>
+<li>Apps Small tools that fix real problems. Ships in days Web, mobile and Chrome apps AI built in from day one Ready in days, not months</li>
+</ul>
+<p>Live automation</p>
+<h2>One call ends. The rest runs itself.</h2>
+<p>A call recording comes in. The system transcribes it, scores it, saves the scorecard, and alerts the manager on a red flag. Hover a node to see what it does.</p>
+<ul>
+<li>n8n</li>
+<li>OpenAI Whisper + GPT-4o</li>
+<li>Google Sheets</li>
+<li>Slack</li>
+</ul>
+</main></div></div>
+  </body>
+</html>
