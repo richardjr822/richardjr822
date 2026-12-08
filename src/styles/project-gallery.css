@@ -1,0 +1,85 @@
+.project-gallery {
+  width: min(1560px, 96vw);
+  max-width: none;
+  max-height: calc(100dvh - 16px);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  color: white;
+  background: transparent;
+}
+
+.project-gallery::backdrop { background: rgb(6 12 26 / 84%); }
+html:has(.project-gallery[open]) { overflow: hidden; }
+
+.screenshot-reel { position: relative; min-width: 0; }
+.screenshot-reel__viewport {
+  height: clamp(164px, 22vh, 250px);
+  overflow: hidden;
+  mask-image: linear-gradient(to bottom, transparent, black 8%, black 92%, transparent);
+}
+.screenshot-reel__track,
+.screenshot-reel__group {
+  display: flex;
+  flex-direction: column;
+}
+.screenshot-reel__group {
+  position: relative;
+  flex: none;
+  gap: 8px;
+  padding-bottom: 8px;
+}
+.screenshot-reel__group img {
+  display: block;
+  flex: none;
+  width: 100%;
+  height: auto;
+  border: 0;
+  border-radius: 8px;
+}
+
+.screenshot-reel--viewer .screenshot-reel__viewport {
+  height: auto;
+  mask-image: none;
+}
+.screenshot-reel--viewer .screenshot-reel__track,
+.screenshot-reel--viewer .screenshot-reel__group {
+  flex-direction: row;
+  align-items: center;
+  width: max-content;
+}
+.screenshot-reel--viewer .screenshot-reel__group {
+  --gallery-gap: clamp(10px, 1.6vw, 26px);
+  gap: var(--gallery-gap);
+  padding: 0 var(--gallery-gap) 0 0;
+}
+.screenshot-reel--viewer img {
+  width: min(72vw, 115dvh, 900px);
+  max-width: none;
+  max-height: calc(100dvh - 100px);
+  object-fit: contain;
+}
+
+.screenshot-reel[data-single] .screenshot-reel__viewport { display: grid; align-items: center; mask-image: none; }
+.screenshot-reel[data-single] .screenshot-reel__track { width: 100%; }
+.screenshot-reel[data-single] .screenshot-reel__group { width: 100%; justify-content: center; padding: 0; }
+.screenshot-reel[data-single].screenshot-reel--viewer img { width: min(90vw, 126dvh, 1150px); }
+
+.screenshot-reel__controls {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 0 4px;
+}
+.screenshot-reel button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(6 12 26 / 82%);
+  color: white;
+}
+.screenshot-reel__close { position: fixed; top: 12px; right: 12px; }
+.screenshot-reel button:focus-visible { outline-color: #a8d4ff; }
