@@ -5,6 +5,34 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: Poppins;
+  src: url('/fonts/poppins-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Poppins;
+  src: url('/fonts/poppins-latin-500-normal.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Poppins;
+  src: url('/fonts/poppins-latin-600-normal.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Poppins;
+  src: url('/fonts/poppins-latin-700-normal.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
 /* Reset */
 *, *::before, *::after {
   box-sizing: border-box;
@@ -119,6 +147,26 @@ button {
   background: var(--page-bg);
 }
 
+/* The canvas is opaque, so its grain sits over the rendered contour lines. */
+[data-theme='dark'] .hero-canvas::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--surface-grain) 0 0 / 160px;
+  mix-blend-mode: overlay;
+}
+
+[data-theme='dark'] body,
+[data-theme='dark'] :is(
+  .mobile-header, .bento__card, .home-bento__card:not(.home-bento__projects),
+  .ppanel__tabs, .ppanel__bar, .aig__card, .tgrid__picker, .tgrid__clients,
+  .sgrid__services, .agrid__bar, .cgrid__panel
+) {
+  background-image: var(--surface-grain);
+  background-size: 160px;
+  background-blend-mode: overlay;
+}
+
 main > * {
   position: relative;
   z-index: 1;
@@ -136,7 +184,7 @@ main > * {
 
 /* ============================================
    INTRO OVERLAY - "The First Drop"
-   One orange drop falls onto a dark surface; the
+   One blue drop falls onto a dark surface; the
    ripples settle into topographic contour rings -
    the same language as the live shader background
    the reveal hands off to:
@@ -144,10 +192,10 @@ main > * {
              impact with a white-hot flash
      ripple  six cream contour rings draw on
              (stroke-dashoffset), widening delays +
-             wobble; ring 3's orange twin persists
+             wobble; ring 3's blue twin persists
      stamp   mark springs in (overshoot), wordmark
              tracks-in 120ms later, sub-line rises
-     reveal  orange disc floods out FROM the impact
+     reveal  blue disc floods out FROM the impact
              point, then the sheet slow-fades away -
              hero cross-reveals beneath it
    CSS-only so it plays on first paint. Reveal
@@ -162,9 +210,9 @@ main > * {
   pointer-events: none;
 }
 /* The slow fade - once the flood has covered the viewport (280ms), the whole
-   orange sheet dissolves gently over the hero already rising beneath it. */
+   blue sheet dissolves gently over the hero already rising beneath it. */
 .intro--leaving {
-  /* ease-in-out, not ease-out: holds the orange a beat, then dissolves at a
+  /* ease-in-out, not ease-out: holds the blue a beat, then dissolves at a
      steady, unhurried pace - ease-out dumps most of the fade in the first
      200ms and reads as a cut. */
   animation: intro-fade-out 1000ms cubic-bezier(0.45, 0, 0.55, 1) 320ms forwards;
@@ -173,13 +221,13 @@ main > * {
   to { opacity: 0; }
 }
 
-/* Dark still surface. A faint warm radial at the impact point keeps the
+/* Dark still surface. A faint blue radial at the impact point keeps the
    stage from reading dead flat. */
 .intro__stage {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(circle at 50% 55%, rgba(255, 122, 26, 0.08), transparent 55%),
+    radial-gradient(circle at 50% 55%, color-mix(in srgb, var(--accent-effects) 8%, transparent), transparent 55%),
     var(--navy-ink);
 }
 
@@ -271,9 +319,9 @@ main > * {
   }
 }
 
-/* Ring 3's orange twin - the one signal accent. Draws hot over its cream
+/* Ring 3's blue twin - the one signal accent. Draws hot over its cream
    sibling, then dims to a persistent glow that is still on screen when the
-   orange flood arrives, so the flood color already lives in the topography. */
+   blue flood arrives, so the flood color already lives in the topography. */
 .intro__ring-accent {
   stroke: var(--orange);
   stroke-width: 2;
@@ -352,7 +400,7 @@ main > * {
 }
 
 /* ── The flood ──────────────────────────────────────────────────
-   Orange disc anchored at the impact point (just below viewport center -
+   Blue disc anchored at the impact point (just below viewport center -
    the ripple origin is the story, so the reveal grows from it, not from
    dead center). Covers the viewport in 280ms, then the wipe on .intro
    takes over. */
@@ -364,9 +412,7 @@ main > * {
   height: 220vmax;
   margin: -110vmax 0 0 -110vmax;
   border-radius: 50%;
-  /* Burnt orange, not the bright accent: a full-viewport flash of #FF7A1A is
-     an eye-strain / photosensitivity risk, so the flood uses the darker ink
-     tone and lets the accents stay bright at small sizes only. */
+  /* Use the deeper accent for the full-viewport reveal. */
   background: var(--orange-ink);
   transform: scale(0);
   z-index: 3;

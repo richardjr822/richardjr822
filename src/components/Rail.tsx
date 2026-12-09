@@ -43,7 +43,7 @@ export default function Rail({ accessMenu }: { accessMenu: ReactNode }) {
       <div className="rail__inner">
         <span className="rail__avatar">
           <img
-            src={profile.avatarSrc}
+            src="/profile-cutout.webp"
             alt={profile.name}
             width={120}
             height={120}

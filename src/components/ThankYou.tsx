@@ -3,8 +3,12 @@ import { useNavigate } from 'react-router-dom'
 import { ArrowLeft } from '@/components/slab'
 
 const CONFETTI_COLORS = [
-  '#FF7A1A', '#FFA155', '#0B1E3F', '#3b82f6',
-  '#8b5cf6', '#f59e0b', '#10b981', '#ec4899', '#f43f5e',
+  '#286BB1', '#5AA2E8', '#0B1E3F', '#3b82f6',
+  '#8b5cf6', '#a78bfa', '#10b981', '#ec4899', '#f43f5e',
+]
+const DARK_CONFETTI_COLORS = [
+  '#2B78C5', '#5AA2E8', '#F6F2EA', '#3b82f6',
+  '#8b5cf6', '#a78bfa', '#10b981', '#ec4899', '#f43f5e',
 ]
 const REDIRECT_DELAY = 5
 
@@ -19,13 +23,16 @@ function ConfettiCanvas() {
 
     canvas.width = window.innerWidth
     canvas.height = window.innerHeight
+    const colors = document.documentElement.dataset.theme === 'dark'
+      ? DARK_CONFETTI_COLORS
+      : CONFETTI_COLORS
 
     const pieces = Array.from({ length: 120 }, () => ({
       x: Math.random() * canvas.width,
       y: -10 - Math.random() * 140,
       w: 7 + Math.random() * 7,
       h: 3 + Math.random() * 3,
-      color: CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)],
+      color: colors[Math.floor(Math.random() * colors.length)],
       vx: (Math.random() - 0.5) * 2.5,
       vy: 2.5 + Math.random() * 3,
       angle: Math.random() * Math.PI * 2,

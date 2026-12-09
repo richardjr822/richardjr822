@@ -128,21 +128,7 @@
     --white: #fffefa;
     --navy: #211d18;
     --muted: #625d54;
-    --orange: #286bb1;
-    --orange-hover: #245c93;
     --orange-ink: #215c98;
-  }
-
-  :root[data-theme='dark'] {
-    --page-bg: #12100e;
-    --paper: #1b1814;
-    --white: #211d19;
-    --navy: #f4f0e8;
-    --muted: #b6afa5;
-    --panel-dark: #1c1814;
-    --orange: #2871ba;
-    --orange-hover: #316da6;
-    --orange-ink: #69aff2;
   }
 
   html { scroll-padding-top: calc(var(--mobile-header-height) + 16px); }
@@ -297,6 +283,8 @@
     color: #fff;
   }
 
+  .mobile-home__actions svg { color: currentColor; fill: currentColor; }
+
   .mobile-home__actions a:active,
   .mobile-socials a:active { opacity: 0.78; }
 
@@ -433,21 +421,11 @@
   .pgrid--case-studies .case-study-card__body h2 { font-size: 1.125rem; }
 
   .pgrid .sgrid__method {
-    grid-template-columns: minmax(0, 1fr);
     padding: 0;
+    border: 0;
     border-radius: 0;
     background: none;
-    box-shadow: none;
   }
-
-  .sgrid .sgrid__stage {
-    border-top: 1px solid var(--line);
-    border-radius: 0;
-    background: none;
-    box-shadow: none;
-  }
-
-  .sgrid .sgrid__stage-icon { animation: none; }
 
   .pgrid .agrid__glass { display: flex; flex-direction: column; gap: 22px; }
   .pgrid .agrid__copy { display: block; width: 100%; padding: 0; }
@@ -468,28 +446,8 @@
   .pgrid .cgrid__panel { order: -1; }
   .cgrid__field :is(input, textarea) { font-size: 1rem; }
 
-  [data-theme='dark'] .pgrid .cgrid__submit,
-  [data-theme='dark'] .pgrid .cgrid__submit svg:first-child { color: #fff; }
-
-  [data-theme='dark'] .pgrid .cgrid__submit:hover { background: var(--orange-hover); }
-
   @media (max-width: 639px) {
     .cgrid__row { grid-template-columns: minmax(0, 1fr); }
-    .sgrid .sgrid__stages { gap: 0; }
-    .sgrid .sgrid__stage { display: grid; grid-template-columns: 2ch minmax(0, 1fr); column-gap: 9px; }
-    .sgrid__stage-icon { display: none; }
-    .sgrid__stage-ghost {
-      position: static;
-      align-self: center;
-      color: var(--orange-ink);
-      font-size: 0.75rem;
-      letter-spacing: 0.06em;
-    }
-    .sgrid__stage-label { margin: 0; }
-    .sgrid__stage-body,
-    .sgrid__stage-chips { grid-column: 1 / -1; }
-    .sgrid__stage-chip { padding: 0; background: none; box-shadow: none; }
-    .sgrid__stage-chip + .sgrid__stage-chip::before { content: '/ '; color: var(--muted); }
   }
 
   @media (prefers-reduced-motion: reduce) {

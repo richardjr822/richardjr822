@@ -57,7 +57,8 @@ const frag = `
   uniform vec2  uMouse;       // [-1, 1]
   uniform float uMousePace;   // [0, ~1] eased mouse velocity
   uniform float uAspect;      // viewport.width / viewport.height
-  uniform float uDarkMix;     // 0 = white, 1 = navy
+  uniform float uDarkMix;     // 0 = white, 1 = dark page
+  uniform vec3 uDarkBackground;
   varying vec2 vUv;
   ${noiseGLSL}
 
@@ -114,10 +115,9 @@ const frag = `
 
     vec3 bgLight   = vec3(1.0);                 // #FFFFFF
     vec3 lineLight = vec3(0.46);                // neutral gray contour on white
-    vec3 bgDark    = vec3(0.024, 0.047, 0.102); // #060C1A navy ink
-    vec3 lineDark  = vec3(1.0,   1.0,   1.0);   // solid white on navy (black would be invisible)
+    vec3 lineDark  = vec3(0.34, 0.28, 0.23);   // subtle warm contours
 
-    vec3 bg      = mix(bgLight, bgDark, uDarkMix);
+    vec3 bg      = mix(bgLight, uDarkBackground, uDarkMix);
     vec3 lineCol = mix(lineLight, lineDark, uDarkMix);
 
     // Tiny cursor-velocity highlight so flicks leave a faint glow.
@@ -174,12 +174,13 @@ export default function HeroCanvasV2() {
     // the visitor actually flips the switch.
     const darkMix = { value: getTheme() === 'dark' ? 1 : 0 }
     let targetDark = darkMix.value
-    renderer.setClearColor(darkMix.value ? 0x070b14 : 0xffffff, 1)
+    const darkBackground = new THREE.Color('#12100E')
+    renderer.setClearColor(darkMix.value ? darkBackground : 0xffffff, 1)
 
     const onThemeChange = () => {
       const dark = getTheme() === 'dark'
       targetDark = dark ? 1 : 0
-      renderer.setClearColor(dark ? 0x070b14 : 0xffffff, 1)
+      renderer.setClearColor(dark ? darkBackground : 0xffffff, 1)
     }
     window.addEventListener('themechange', onThemeChange)
 
@@ -196,6 +197,7 @@ export default function HeroCanvasV2() {
         uMousePace: { value: 0 },
         uAspect:    { value: window.innerWidth / window.innerHeight },
         uDarkMix:   darkMix,
+        uDarkBackground: { value: darkBackground.clone().convertLinearToSRGB() },
       },
     })
     const mesh = new THREE.Mesh(geo, mat)

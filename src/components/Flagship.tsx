@@ -810,7 +810,7 @@ export default function Flagship({ eyebrow = '12 / Flagship build' }: FlagshipPr
         <div className="flagship__device" aria-hidden="true">
           <div className="flagship__device-bar">
             <span className="flagship__dot flagship__dot--red" />
-            <span className="flagship__dot flagship__dot--amber" />
+            <span className="flagship__dot flagship__dot--blue" />
             <span className="flagship__dot flagship__dot--green" />
             <span className="flagship__device-url">
               <span className="flagship__device-url-host">example.com</span>

@@ -11,7 +11,7 @@
   height: var(--mark-size, 32px);
   border-radius: 9px;
   background: #fff;
-  color: #b4490a;
+  color: var(--icon-blue);
   box-shadow: inset 0 0 0 1px rgb(11 30 63 / 24%), 0 2px 5px -3px rgb(11 30 63 / 45%);
 }
 

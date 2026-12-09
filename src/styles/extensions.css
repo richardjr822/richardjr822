@@ -134,7 +134,7 @@
   content: '';
   position: absolute;
   inset: 12% 14%;
-  background: radial-gradient(ellipse at center, rgba(255, 122, 26, 0.18), transparent 65%);
+  background: radial-gradient(ellipse at center, color-mix(in srgb, var(--accent-effects) 18%, transparent), transparent 65%);
   filter: blur(50px);
   pointer-events: none;
 }
@@ -326,7 +326,7 @@
   inset: 10% 8%;
   background: radial-gradient(
     ellipse at center,
-    rgba(255, 122, 26, 0.18),
+    color-mix(in srgb, var(--accent-effects) 18%, transparent),
     transparent 65%
   );
   filter: blur(48px);
@@ -751,7 +751,7 @@ img.about__stat-badge {
   width: 70%;
   height: 80px;
   background: radial-gradient(ellipse at center,
-    rgba(255, 122, 26, 0.18),
+    color-mix(in srgb, var(--accent-effects) 18%, transparent),
     transparent 70%);
   filter: blur(28px);
   z-index: -1;
@@ -776,7 +776,7 @@ img.about__stat-badge {
   gap: 14px;
   padding: 8px;
   background: var(--cream);
-  border: 1px solid rgba(255, 122, 26, 0.22);
+  border: 1px solid color-mix(in srgb, var(--accent-effects) 22%, transparent);
   border-radius: 999px;
   white-space: nowrap;
   /* Cap width to the portrait container so the pill never spills out
@@ -789,7 +789,7 @@ img.about__stat-badge {
     inset 0 1px 0 rgba(255, 255, 255, 0.6),
     0 1px 0 rgba(11, 30, 63, 0.04),
     0 12px 32px -10px rgba(6, 12, 26, 0.55),
-    0 24px 48px -16px rgba(255, 122, 26, 0.18);
+    0 24px 48px -16px color-mix(in srgb, var(--accent-effects) 18%, transparent);
   z-index: 2;
 }
 /* Layered offset glow underneath - reads as a "hovering" credential. */
@@ -801,7 +801,7 @@ img.about__stat-badge {
   background: linear-gradient(135deg,
     rgba(255, 255, 255, 0.4) 0%,
     rgba(255, 255, 255, 0) 35%,
-    rgba(255, 122, 26, 0.06) 100%);
+    color-mix(in srgb, var(--accent-effects) 6%, transparent) 100%);
   pointer-events: none;
 }
 
@@ -816,21 +816,22 @@ img.about__stat-badge {
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #FF9442 0%, #FF7A1A 60%, #D45F00 100%);
+  background: linear-gradient(135deg, var(--orange) 0%, var(--orange-hover) 100%);
   color: #FFFFFF;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.4),
-    0 4px 12px -4px rgba(255, 122, 26, 0.6);
+    0 4px 12px -4px color-mix(in srgb, var(--accent-effects) 60%, transparent);
   z-index: 1;
 }
 .about__nameplate-badge-pulse {
   position: absolute;
   inset: -6px;
   border-radius: 50%;
-  background: rgba(255, 122, 26, 0.25);
+  background: color-mix(in srgb, var(--accent-effects) 25%, transparent);
   animation: nameplate-pulse 2.4s var(--ease-out) infinite;
   z-index: -1;
 }
+[data-theme='dark'] .about__nameplate-badge { background: var(--orange); }
 @keyframes nameplate-pulse {
   0%   { transform: scale(0.85); opacity: 0.55; }
   70%  { transform: scale(1.25); opacity: 0; }
@@ -901,7 +902,7 @@ img.about__stat-badge {
 .about__nameplate-id-label {
   font-size: 8px;
   font-weight: 600;
-  color: rgba(255, 122, 26, 0.85);
+  color: color-mix(in srgb, var(--accent-effects) 85%, transparent);
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
@@ -1256,7 +1257,7 @@ img.about__stat-badge {
 }
 .method__stage:hover {
   transform: translateY(-6px);
-  border-color: rgba(255, 122, 26, 0.4);
+  border-color: color-mix(in srgb, var(--accent-effects) 40%, transparent);
 }
 .method__index {
   font-family: var(--font-display);
@@ -1903,10 +1904,10 @@ img.about__stat-badge {
      for legibility against the cream contour shader. */
 }
 .service-card:hover {
-  border-color: rgba(255, 122, 26, 0.45) !important;
+  border-color: color-mix(in srgb, var(--accent-effects) 45%, transparent) !important;
   box-shadow:
     0 28px 60px -20px rgba(11, 30, 63, 0.25),
-    0 0 0 1px rgba(255, 122, 26, 0.15),
+    0 0 0 1px color-mix(in srgb, var(--accent-effects) 15%, transparent),
     inset 0 1px 0 rgba(255, 255, 255, 0.6) !important;
 }
 .service-card__title {
@@ -1991,7 +1992,7 @@ img.about__stat-badge {
   cursor: default;
   box-shadow:
     0 50px 90px -40px rgba(11, 30, 63, 0.5),
-    0 14px 34px -16px rgba(255, 122, 26, 0.22) !important;
+    0 14px 34px -16px color-mix(in srgb, var(--accent-effects) 22%, transparent) !important;
 }
 .service-card[data-pos='1'] {
   transform: translate(-50%, -50%) translateX(66%) scale(0.84) rotateY(-16deg);
@@ -2147,7 +2148,7 @@ img.about__stat-badge {
   background: var(--orange);
   color: #ffffff;
   transform: translateY(-50%) scale(1.08);
-  box-shadow: 0 18px 32px -12px rgba(255, 122, 26, 0.5);
+  box-shadow: 0 18px 32px -12px color-mix(in srgb, var(--accent-effects) 50%, transparent);
 }
 .services__arrow:active {
   transform: translateY(-50%) scale(0.96);
@@ -2240,7 +2241,7 @@ img.about__stat-badge {
 .funnels__tab.is-active {
   color: var(--white) !important;
   background: var(--orange) !important;
-  box-shadow: 0 8px 24px -12px rgba(255, 122, 26, 0.7) !important;
+  box-shadow: 0 8px 24px -12px color-mix(in srgb, var(--accent-effects) 70%, transparent) !important;
 }
 .funnels__tab-count {
   color: var(--muted) !important;
@@ -2359,7 +2360,7 @@ img.about__stat-badge {
   border-radius: 50%;
   background: var(--orange);
   color: #ffffff;
-  box-shadow: 0 8px 18px -8px rgba(255, 122, 26, 0.6);
+  box-shadow: 0 8px 18px -8px color-mix(in srgb, var(--accent-effects) 60%, transparent);
 }
 .funnels__grid-text {
   display: flex;
@@ -2440,7 +2441,7 @@ img.about__stat-badge {
   box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.14);
 }
 .funnels__testimonial-dot--r { background: #ff5f57; }
-.funnels__testimonial-dot--y { background: #febc2e; }
+.funnels__testimonial-dot--y { background: var(--icon-blue); }
 .funnels__testimonial-dot--g { background: #28c840; }
 .funnels__testimonial-title {
   position: absolute;
@@ -2482,7 +2483,7 @@ img.about__stat-badge {
   inset: 6% 4% 10%;
   z-index: -1;
   background:
-    radial-gradient(60% 42% at 50% 38%, rgba(255, 122, 26, 0.1), transparent 70%),
+    radial-gradient(60% 42% at 50% 38%, color-mix(in srgb, var(--accent-effects) 10%, transparent), transparent 70%),
     radial-gradient(72% 56% at 50% 44%, rgba(11, 30, 63, 0.07), transparent 72%);
   filter: blur(8px);
   pointer-events: none;
@@ -2520,7 +2521,7 @@ img.about__stat-badge {
   opacity: 0;
   transition: opacity 0.16s ease;
   white-space: nowrap;
-  box-shadow: 0 12px 26px -10px rgba(255, 122, 26, 0.6);
+  box-shadow: 0 12px 26px -10px color-mix(in srgb, var(--accent-effects) 60%, transparent);
 }
 .funnels__barrel-label.is-on {
   opacity: 1;
@@ -2689,7 +2690,7 @@ img.about__stat-badge {
   box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.14);
 }
 .autopilot__dot--r { background: #ff5f57; }
-.autopilot__dot--y { background: #febc2e; }
+.autopilot__dot--y { background: var(--icon-blue); }
 .autopilot__dot--g { background: #28c840; }
 .autopilot__titlebar-label {
   position: absolute;
@@ -2810,28 +2811,28 @@ img.about__stat-badge {
   border-color: var(--orange);
   color: var(--orange-ink);
   box-shadow:
-    0 2px 6px rgba(255, 122, 26, 0.16),
-    0 26px 44px -16px rgba(255, 122, 26, 0.42),
-    0 0 0 4px rgba(255, 122, 26, 0.1),
+    0 2px 6px color-mix(in srgb, var(--accent-effects) 16%, transparent),
+    0 26px 44px -16px color-mix(in srgb, var(--accent-effects) 42%, transparent),
+    0 0 0 4px color-mix(in srgb, var(--accent-effects) 10%, transparent),
     inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
-/* trigger: warm, play-shaped entry tile */
+/* trigger: blue, play-shaped entry tile */
 .autopilot__node--trigger .autopilot__node-card {
   background: linear-gradient(158deg, #fff5ec, #ffe3cd);
-  border-color: #ffc59b;
+  border-color: color-mix(in srgb, var(--orange) 40%, transparent);
   color: var(--orange-ink);
   border-top-left-radius: 11px;
   border-bottom-left-radius: 11px;
 }
-/* gate: orange-ringed decision tile */
+/* gate: blue-ringed decision tile */
 .autopilot__node--gate .autopilot__node-card {
   border-color: var(--orange);
   color: var(--orange-ink);
   box-shadow:
-    0 2px 6px rgba(255, 122, 26, 0.12),
-    0 16px 28px -12px rgba(255, 122, 26, 0.34),
-    0 0 0 2px rgba(255, 122, 26, 0.13),
+    0 2px 6px color-mix(in srgb, var(--accent-effects) 12%, transparent),
+    0 16px 28px -12px color-mix(in srgb, var(--accent-effects) 34%, transparent),
+    0 0 0 2px color-mix(in srgb, var(--accent-effects) 13%, transparent),
     inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 .autopilot__node--gate .autopilot__node-cap strong { color: var(--orange-ink); }
@@ -2888,7 +2889,7 @@ img.about__stat-badge {
   margin: 0;
 }
 
-/* The cables (bezier wires) and the orange signal dots that travel along them
+/* The cables (bezier wires) and the blue signal dots that travel along them
    are built + animated in Autopilot.tsx via SVG paths + GSAP MotionPath.
    Reduced-motion is handled there (the signal dots are simply never created),
    and the tweens pause while the section is offscreen. */
@@ -2898,7 +2899,7 @@ img.about__stat-badge {
   --ap-cable: #d8d2c2;
   --ap-cable-dash: #cdc6b4;
   --ap-port: #c4bca9;
-  --ap-loop: #ff7a1a;
+  --ap-loop: var(--orange-ink);
 }
 
 /* ---- Dark theme: the whiteboard becomes a dark board, same furniture ---- */
@@ -2931,9 +2932,9 @@ img.about__stat-badge {
     inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 [data-theme='dark'] .autopilot__node--trigger .autopilot__node-card {
-  background: linear-gradient(158deg, #3A2414, #2A1A10);
-  border-color: rgba(255, 122, 26, 0.55);
-  color: var(--orange);
+  background: color-mix(in srgb, var(--orange) 18%, var(--paper));
+  border-color: color-mix(in srgb, var(--accent-effects) 55%, transparent);
+  color: var(--orange-ink);
 }
 [data-theme='dark'] .autopilot__node--gate .autopilot__node-cap strong,
 [data-theme='dark'] .autopilot__node--gate .autopilot__node-card,
@@ -3073,7 +3074,7 @@ img.about__stat-badge {
     inset 0 1px 0 rgba(255, 255, 255, 0.12),
     0 1px 0 rgba(11, 30, 63, 0.04),
     0 18px 36px -16px rgba(11, 30, 63, 0.55),
-    0 0 0 1px rgba(255, 122, 26, 0.25);
+    0 0 0 1px color-mix(in srgb, var(--accent-effects) 25%, transparent);
 }
 .sampleplan__cta:hover svg:last-child { transform: translate(2px, -2px); }
 .sampleplan__cta:active { transform: translateY(0); }
@@ -3105,7 +3106,7 @@ img.about__stat-badge {
 }
 .sampleplan__preview:hover {
   transform: translateY(-4px);
-  border-color: rgba(255, 122, 26, 0.4);
+  border-color: color-mix(in srgb, var(--accent-effects) 40%, transparent);
   box-shadow:
     0 1px 0 rgba(11, 30, 63, 0.04),
     0 38px 72px -28px rgba(11, 30, 63, 0.32);
@@ -3144,7 +3145,7 @@ img.about__stat-badge {
   display: inline-block;
 }
 .sampleplan__preview-light--red    { background: #ff5f57; }
-.sampleplan__preview-light--amber  { background: #febc2e; }
+.sampleplan__preview-light--blue  { background: var(--icon-blue); }
 .sampleplan__preview-light--green  { background: #28c840; }
 .sampleplan__preview-url {
   margin-left: 12px;
@@ -3169,7 +3170,7 @@ img.about__stat-badge {
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: #D45F00;
+  color: var(--icon-blue);
 }
 .sampleplan__preview-title {
   font-family: var(--font-display);
@@ -3226,9 +3227,9 @@ img.about__stat-badge {
   color: rgba(11, 30, 63, 0.7);
   letter-spacing: 0.01em;
 }
-.sampleplan__preview-flow-node--trigger  { background: #060C1A; color: #FF7A1A; border-color: #060C1A; }
-.sampleplan__preview-flow-node--decision { background: #FFE6CF; border-color: #FF7A1A; color: #060C1A; }
-.sampleplan__preview-flow-node--success  { background: #D45F00; color: #FFFFFF; border-color: #D45F00; }
+.sampleplan__preview-flow-node--trigger  { background: #060C1A; color: var(--accent-on-dark); border-color: #060C1A; }
+.sampleplan__preview-flow-node--decision { background: #E4EFFB; border-color: var(--icon-blue); color: #060C1A; }
+.sampleplan__preview-flow-node--success  { background: var(--icon-blue); color: #FFFFFF; border-color: var(--icon-blue); }
 .sampleplan__preview-flow-arrow {
   width: 14px;
   height: 1.5px;
@@ -3247,7 +3248,7 @@ img.about__stat-badge {
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.18em;
-  color: #D45F00;
+  color: var(--icon-blue);
   padding-top: 4px;
   flex-shrink: 0;
 }
@@ -3333,7 +3334,7 @@ img.about__stat-badge {
   display: inline-block;
 }
 .sampleplan__modal-light--red    { background: #ff5f57; }
-.sampleplan__modal-light--amber  { background: #febc2e; }
+.sampleplan__modal-light--blue  { background: var(--icon-blue); }
 .sampleplan__modal-light--green  { background: #28c840; }
 .sampleplan__modal-url {
   flex: 1 1 auto;
@@ -3447,7 +3448,7 @@ img.about__stat-badge {
   column-gap: clamp(40px, 5vw, 80px);
   row-gap: clamp(48px, 6vw, 80px);
 
-  /* The showcased product uses the same cream / navy / orange palette as this site,
+  /* The showcased product uses the same cream and navy palette used on this site,
      so the mock reuses the project tokens. These four are the only values
      tokens.css does not already cover - scoped here, never on :root. */
   --mock-panel:       #FFFFFF;
@@ -3522,7 +3523,7 @@ img.about__stat-badge {
     inset 0 1px 0 rgba(255, 255, 255, 0.12),
     0 1px 0 rgba(11, 30, 63, 0.04),
     0 18px 36px -16px rgba(11, 30, 63, 0.55),
-    0 0 0 1px rgba(255, 122, 26, 0.25);
+    0 0 0 1px color-mix(in srgb, var(--accent-effects) 25%, transparent);
 }
 .flagship__cta:hover svg { transform: translate(2px, -2px); }
 .flagship__cta:focus-visible {
@@ -3562,7 +3563,7 @@ img.about__stat-badge {
   display: inline-block;
 }
 .flagship__dot--red    { background: #ff5f57; }
-.flagship__dot--amber  { background: #febc2e; }
+.flagship__dot--blue  { background: var(--icon-blue); }
 .flagship__dot--green  { background: #28c840; }
 .flagship__device-url {
   margin-left: 12px;
@@ -3581,7 +3582,7 @@ img.about__stat-badge {
   text-overflow: ellipsis;
 }
 .flagship__device-url-host { color: rgba(255, 255, 255, 0.95); }
-.flagship__device-url-path { color: rgba(255, 122, 26, 0.85); }
+.flagship__device-url-path { color: color-mix(in srgb, var(--accent-effects) 85%, transparent); }
 
 .flagship__device-screen {
   position: relative;
@@ -3601,9 +3602,9 @@ img.about__stat-badge {
 
    Palette note: these custom properties are the showcased product's OWN colours (white
    sidebar, blue-grey canvas, blue accent), scoped to the mock and never
-   promoted to :root. The portfolio's orange stops at the device frame - the
+   promoted to :root. The portfolio's blue stops at the device frame - the
    same rule AppProject.accentColor follows for the app cards. Recolouring
-   this to orange would stop it looking like the product.
+   this to match the portfolio would stop it looking like the product.
    -------------------------------------------------------------------------- */
 .flagship__stage {
   --k-canvas: #EDF1F7;
@@ -4610,7 +4611,7 @@ img.about__stat-badge {
 .flagship__feedback-pause svg { color: var(--orange); }
 .flagship__feedback-pause:hover {
   background: rgba(11, 30, 63, 0.07);
-  border-color: rgba(255, 122, 26, 0.4);
+  border-color: color-mix(in srgb, var(--accent-effects) 40%, transparent);
 }
 .flagship__feedback-pause:focus-visible {
   outline: 2px solid var(--orange);
@@ -4686,7 +4687,7 @@ img.about__stat-badge {
 }
 .flagship__feedback-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(255, 122, 26, 0.25);
+  border-color: color-mix(in srgb, var(--accent-effects) 25%, transparent);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.6),
     0 1px 0 rgba(11, 30, 63, 0.04),
@@ -4945,7 +4946,7 @@ img.about__stat-badge {
   outline: none;
   border-color: var(--orange);
   background: rgba(255, 255, 255, 0.08);
-  box-shadow: 0 0 0 3px rgba(255, 122, 26, 0.18);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-effects) 18%, transparent);
 }
 
 .contact-form__actions {
@@ -4971,7 +4972,7 @@ img.about__stat-badge {
   cursor: pointer;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.18),
-    0 12px 28px -16px rgba(255, 122, 26, 0.7);
+    0 12px 28px -16px color-mix(in srgb, var(--accent-effects) 70%, transparent);
   transition:
     background 240ms var(--ease-out),
     transform 240ms cubic-bezier(0.34, 1.56, 0.64, 1),
@@ -4983,11 +4984,11 @@ img.about__stat-badge {
 }
 .contact-form__submit:hover {
   transform: translateY(-2px);
-  background: #FF8C3A;
+  background: var(--orange-hover);
   gap: 14px;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.22),
-    0 18px 36px -16px rgba(255, 122, 26, 0.8);
+    0 18px 36px -16px color-mix(in srgb, var(--accent-effects) 80%, transparent);
 }
 .contact-form__submit:hover svg {
   transform: translateX(2px);
@@ -5016,7 +5017,7 @@ img.about__stat-badge {
 .contact-form__note a {
   color: var(--orange);
   text-decoration: none;
-  border-bottom: 1px solid rgba(255, 122, 26, 0.3);
+  border-bottom: 1px solid color-mix(in srgb, var(--accent-effects) 30%, transparent);
   padding-bottom: 1px;
   transition: border-color 200ms var(--ease-out);
 }
@@ -5112,7 +5113,7 @@ img.about__stat-badge {
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.12),
     0 14px 28px -10px rgba(11, 30, 63, 0.6),
-    0 0 0 1px rgba(255, 122, 26, 0.25);
+    0 0 0 1px color-mix(in srgb, var(--accent-effects) 25%, transparent);
 }
 .contact-form__locked-cta:focus-visible {
   outline: 2px solid var(--orange);
@@ -5183,7 +5184,7 @@ img.about__stat-badge {
 .legal-page__back svg { color: var(--orange); transition: transform 200ms var(--ease-out); }
 .legal-page__back:hover {
   background: rgba(11, 30, 63, 0.04);
-  border-color: rgba(255, 122, 26, 0.4);
+  border-color: color-mix(in srgb, var(--accent-effects) 40%, transparent);
   gap: 12px;
 }
 .legal-page__back:hover svg { transform: translateX(-2px); }
@@ -5271,15 +5272,15 @@ img.about__stat-badge {
   font-family: 'SFMono-Regular', Menlo, Consolas, monospace;
   font-size: 13px;
   padding: 2px 6px;
-  background: rgba(255, 122, 26, 0.08);
-  border: 1px solid rgba(255, 122, 26, 0.2);
+  background: color-mix(in srgb, var(--accent-effects) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent-effects) 20%, transparent);
   border-radius: 5px;
   color: var(--navy-ink);
 }
 .legal-page__body a {
   color: var(--orange-ink);
   text-decoration: none;
-  border-bottom: 1px solid rgba(255, 122, 26, 0.4);
+  border-bottom: 1px solid color-mix(in srgb, var(--accent-effects) 40%, transparent);
   padding-bottom: 1px;
   transition: border-color 200ms var(--ease-out), color 200ms var(--ease-out);
 }
@@ -5336,7 +5337,7 @@ img.about__stat-badge {
   font-size: 13px;
   line-height: 1.4;
   letter-spacing: -0.005em;
-  border-bottom: 1px solid rgba(255, 122, 26, 0.3);
+  border-bottom: 1px solid color-mix(in srgb, var(--accent-effects) 30%, transparent);
   box-shadow: 0 6px 18px -10px rgba(6, 12, 26, 0.7);
 }
 .mobile-notice__icon {
@@ -5349,7 +5350,7 @@ img.about__stat-badge {
   border-radius: 8px;
   background: var(--orange);
   color: var(--white);
-  box-shadow: 0 4px 10px -4px rgba(255, 122, 26, 0.6);
+  box-shadow: 0 4px 10px -4px color-mix(in srgb, var(--accent-effects) 60%, transparent);
 }
 .mobile-notice__text {
   flex: 1;
@@ -5695,7 +5696,7 @@ img.about__stat-badge {
 }
 .buildcard:hover {
   transform: translateY(-3px);
-  border-color: rgba(255, 122, 26, 0.4);
+  border-color: color-mix(in srgb, var(--accent-effects) 40%, transparent);
   box-shadow: var(--shadow-card);
 }
 .buildcard:focus-visible {
@@ -5709,7 +5710,7 @@ img.about__stat-badge {
   width: 56px;
   height: 56px;
   border-radius: 14px;
-  background: rgba(255, 122, 26, 0.1);
+  background: color-mix(in srgb, var(--accent-effects) 10%, transparent);
   color: var(--orange);
 }
 .buildcard__content {
@@ -5870,7 +5871,7 @@ img.about__stat-badge {
   box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06);
 }
 .wfs__dot--r { background: #ff5f57; }
-.wfs__dot--y { background: #febc2e; }
+.wfs__dot--y { background: var(--icon-blue); }
 .wfs__dot--g { background: #28c840; }
 .wfs__img {
   display: block;

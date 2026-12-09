@@ -54,6 +54,6 @@ export const websiteFunnel: Funnel[] = ['01', '02', '03', '04', '05', '06'].map(
 export const tagColors: Record<FunnelTag, string> = {
   'Lead Capture': '#8b5cf6',
   Booking: '#ec4899',
-  Checkout: '#f59e0b',
-  Website: '#FF7A1A',
+  Checkout: '#1D4ED8',
+  Website: '#286BB1',
 }

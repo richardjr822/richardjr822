@@ -91,7 +91,7 @@ export const webApps: AppProject[] = [
     tagline: 'PLACEHOLDER - one-line tagline.',
     description: DESC,
     imageSrc: '/placeholders/project-4.jpg',
-    accentColor: '#F59E0B',
+    accentColor: '#286BB1',
     stats: STATS,
     badge: 'Badge',
   },

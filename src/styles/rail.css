@@ -33,14 +33,14 @@
     width: clamp(132px, 21vh, 190px);
     aspect-ratio: 1;
     /* The full cutout figure, no crop and no disc: it sits straight on the
-       page the way About seats it, with only a soft orange glow behind. */
+       page the way About seats it, with only a soft accent glow behind. */
   }
   .rail__avatar::before {
     content: '';
     position: absolute;
     inset: 18% 4% 0;
     border-radius: 50%;
-    background: radial-gradient(ellipse at 50% 70%, rgba(255, 122, 26, 0.32), transparent 66%);
+    background: radial-gradient(ellipse at 50% 70%, color-mix(in srgb, var(--orange) 32%, transparent), transparent 66%);
     filter: blur(22px);
     pointer-events: none;
   }

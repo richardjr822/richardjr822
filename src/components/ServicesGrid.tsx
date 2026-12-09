@@ -1,10 +1,9 @@
-import type { CSSProperties } from 'react'
-import { MagnetStraight, Timer, Trophy, type Icon } from '@/components/slab'
+import { ClipboardText, Desktop, Globe, type Icon } from '@/components/slab'
 import { services } from '@/data/services'
+import ServicesProcessScene from './ServicesProcessScene'
 import ToolMarks from './ToolMarks'
 
 type Stage = {
-  index: string
   label: string
   body: string
   Icon: Icon
@@ -13,24 +12,21 @@ type Stage = {
 
 const STAGES: Stage[] = [
   {
-    index: '01',
     label: 'Plan',
-    body: 'Define what you need and agree on priorities, tasks, and deliverables.',
-    Icon: MagnetStraight,
+    body: 'Together we turn your requirements into a plan with clear priorities and deliverables.',
+    Icon: ClipboardText,
     chips: ['Requirements', 'Priorities'],
   },
   {
-    index: '02',
     label: 'Develop',
-    body: 'Build web features, create digital graphics, and troubleshoot technical issues.',
-    Icon: Timer,
+    body: 'I follow the plan to build features, create graphics, and resolve technical issues.',
+    Icon: Desktop,
     chips: ['Web Development', 'Digital Media'],
   },
   {
-    index: '03',
     label: 'Deliver',
-    body: 'Check the finished work, document what changed, and help with setup as needed.',
-    Icon: Trophy,
+    body: 'I check the work against the plan, document the changes, and help you get set up.',
+    Icon: Globe,
     chips: ['Quality checks', 'Software setup'],
   },
 ]
@@ -49,34 +45,37 @@ export default function ServicesGrid() {
       </header>
 
       <div className="home__glass sgrid__glass">
-        <div className="sgrid__method" aria-labelledby="method-title">
-          <div className="sgrid__method-copy">
-            <h2 className="sgrid__method-title" id="method-title">
-              How I work
-            </h2>
+        <section className="sgrid__method" aria-labelledby="method-title">
+          <div className="sgrid__method-intro">
+            <h2 className="sgrid__method-title" id="method-title">From brief to <span>handoff.</span></h2>
+            <p>Each step picks up where the last one finished.</p>
           </div>
 
-          <ol className="sgrid__stages" role="list">
-            {STAGES.map((s, i) => {
-              const StageIcon = s.Icon
-              return (
-                <li key={s.index} className="sgrid__stage" style={{ '--i': i } as CSSProperties}>
-                  <span className="sgrid__stage-ghost" aria-hidden="true">{s.index}</span>
+          <div className="sgrid__process">
+            <ServicesProcessScene />
+            <ol className="sgrid__stages" role="list">
+              {STAGES.map(({ label, body, Icon: StageIcon, chips }, index) => (
+                <li key={label} className="sgrid__stage">
                   <span className="sgrid__stage-icon" aria-hidden="true">
                     <StageIcon size={22} weight="duotone" />
                   </span>
-                  <h3 className="sgrid__stage-label">{s.label}</h3>
-                  <p className="sgrid__stage-body">{s.body}</p>
-                  <ul className="sgrid__stage-chips" role="list" aria-label={`${s.label} touches`}>
-                    {s.chips.map((c) => (
-                      <li key={c} className="sgrid__stage-chip">{c}</li>
+                  <h3 className="sgrid__stage-label">
+                    <span className="sgrid__stage-index" aria-hidden="true">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+                    {label}
+                  </h3>
+                  <p className="sgrid__stage-body">{body}</p>
+                  <ul className="sgrid__stage-chips" role="list">
+                    {chips.map((chip) => (
+                      <li key={chip} className="sgrid__stage-chip">{chip}</li>
                     ))}
                   </ul>
                 </li>
-              )
-            })}
-          </ol>
-        </div>
+              ))}
+            </ol>
+          </div>
+        </section>
 
         <section className="sgrid__offers" aria-labelledby="offers-title">
           <h2 className="sgrid__offers-title" id="offers-title">What I can help with</h2>

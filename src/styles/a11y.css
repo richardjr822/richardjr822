@@ -1,6 +1,6 @@
 /* ============================================
    ACCESSIBILITY MENU
-   Navy panel, cream text, one orange accent. Below it, the effect
+   Navy panel, cream text, one blue accent. Below it, the effect
    of each switch, keyed off `data-a11y-*` on
    <html> (written by lib/a11y.ts).
    ============================================ */
@@ -228,12 +228,12 @@
 :root[data-a11y-contrast='true'] {
   --muted: #2A3550;
   --line: rgba(11, 30, 63, 0.4);
-  --orange-ink: #9A3D06;
+  --orange-ink: #174B81;
 }
 :root[data-a11y-contrast='true'][data-theme='dark'] {
-  --muted: rgba(237, 240, 246, 0.88);
+  --muted: rgba(246, 242, 234, 0.88);
   --line: rgba(255, 255, 255, 0.3);
-  --orange-ink: #FFB070;
+  --orange-ink: #88C5FF;
 }
 
 /* Reduce motion: every animation and transition stops; drifting tracks hold. */

@@ -64,7 +64,7 @@ export function useFunnelModal() {
           <div className="funnels__modal-bar">
             <div className="funnels__modal-lights" aria-hidden="true">
               <span className="funnels__modal-light funnels__modal-light--red" />
-              <span className="funnels__modal-light funnels__modal-light--amber" />
+              <span className="funnels__modal-light funnels__modal-light--blue" />
               <span className="funnels__modal-light funnels__modal-light--green" />
             </div>
             <div className="funnels__modal-url" aria-hidden="true">

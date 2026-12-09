@@ -109,6 +109,7 @@ export default function App() {
         <main
           ref={panelRef}
           id={SCROLLER_ID}
+          tabIndex={-1}
           className="shell__panel"
           data-fixed={isFixed ? 'true' : 'false'}
         >

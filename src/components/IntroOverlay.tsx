@@ -1,394 +1,194 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useLayoutEffect, useRef, useState } from 'react'
+import { useLocation } from 'react-router-dom'
+import { ArrowRight, Check } from '@/components/slab'
 import { profile } from '@/data/profile'
+import { A11Y_EVENT, motionReduced } from '@/lib/a11y'
 import { PHONE_QUERY } from '@/hooks/useMediaQuery'
 
-/**
- * IntroOverlay - "the workflow writes the line".
- *
- * The site's own pitch is "One trigger fires. Everything else runs itself.", so
- * the intro is a workflow execution, drawn the way n8n draws one: a half-pill
- * trigger node, square step nodes, thin grey connectors, and the run streaming
- * through them left to right. Each node lights as the execution reaches it and
- * earns a green check; the headline is written by the same progress, one word
- * rising per stretch of cable.
- *
- *   Ignition  0.00-0.30  nodes and cables draw in
- *   Run       0.30-1.90  the execution streams the cables; nodes succeed as it
- *                        passes; words mask-reveal on the same progress value
- *   Lock      1.90-2.25  the last node succeeds, the status flips to done
- *   Handoff   2.25-3.15  the canvas falls away, the headline FLIES onto the
- *                        real `.home__title` rect at scale 1, and the page
- *                        assembles around it
- *
- * The overlay paints no backdrop. `html.is-intro` (set at module load, before
- * React's first paint) hides the page instead, so the contour shader drifts
- * behind the whole sequence.
- *
- * No animation library: Web Animations API for the keyframed parts and one rAF
- * loop for the progress-driven parts. Transform, opacity and stroke-dashoffset
- * only - nothing here touches layout.
- */
+const STEPS = [
+  { label: 'Plan', art: 'plan', time: 0.2 },
+  { label: 'Design', art: 'design', time: 0.58 },
+  { label: 'Build', art: 'build', time: 0.96 },
+  { label: 'Launch', art: 'launch', time: 1.4 },
+] as const
 
 const WORDS = profile.role.split(' ')
 
-const IGNITE_MS = 300
-const RUN_MS = 1600
-const LOCK_MS = 350
-const FLY_MS = 900
-
-/** Design units for the canvas, before the shared scale is applied. */
-const NODE = 40
-const CANVAS_H = 96
-const NODE_Y = 34
-
-const EASE_OUT = 'cubic-bezier(0.16, 1, 0.3, 1)'
-const EASE_SPRING = 'cubic-bezier(0.34, 1.56, 0.64, 1)'
-const EASE_CAMERA = 'cubic-bezier(0.76, 0, 0.24, 1)'
-
-const easeInOut = (t: number) =>
-  t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2
-
-/** The four steps of the run. Icons are Tabler outlines, 24-unit grid. */
-const STEPS = [
-  { label: 'Lead comes in', trigger: true, d: 'M13 3l0 7l6 0l-8 11l0 -7l-6 0l8 -11' },
-  { label: 'Tag & route', trigger: false, d: 'M4 4m0 2a2 2 0 0 1 2 -2h4.5a2 2 0 0 1 1.4 .6l7 7a2 2 0 0 1 0 2.8l-4.5 4.5a2 2 0 0 1 -2.8 0l-7 -7a2 2 0 0 1 -.6 -1.4v-4.5M8 8h.01' },
-  { label: 'Follow up', trigger: false, d: 'M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10M3 7l9 6l9 -6' },
-  { label: 'Call booked', trigger: false, d: 'M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12M16 3v4M8 3v4M4 11h16M9 16l2 2l4 -4' },
-] as const
-
-const shouldRun =
-  typeof window !== 'undefined' &&
-  !window.matchMedia(PHONE_QUERY).matches &&
-  !window.matchMedia('(prefers-reduced-motion: reduce)').matches &&
-  window.location.pathname === '/'
-
-if (shouldRun) document.documentElement.classList.add('is-intro')
-
-const release = () => document.documentElement.classList.remove('is-intro')
+function releasePage() {
+  document.documentElement.classList.remove('is-intro', 'is-intro-landing')
+}
 
 export default function IntroOverlay() {
-  const [gone, setGone] = useState(!shouldRun)
-  const titleRef = useRef<HTMLDivElement>(null)
-  const canvasRef = useRef<HTMLDivElement>(null)
-  const svgRef = useRef<SVGSVGElement>(null)
-  const dotRef = useRef<HTMLElement>(null)
-  const dotCoreRef = useRef<HTMLElement>(null)
-  const statusRef = useRef<HTMLSpanElement>(null)
+  const { pathname } = useLocation()
+  const [show, setShow] = useState(() =>
+    pathname === '/' &&
+    !window.matchMedia(PHONE_QUERY).matches &&
+    !window.matchMedia('(prefers-reduced-motion: reduce)').matches &&
+    !motionReduced(),
+  )
+  const overlayRef = useRef<HTMLDivElement>(null)
 
-  useEffect(() => {
-    if (!shouldRun) {
-      release()
+  const finish = useCallback(() => {
+    const moveFocus = overlayRef.current?.contains(document.activeElement)
+    releasePage()
+    setShow(false)
+    if (moveFocus) document.querySelector<HTMLElement>('.shell__panel')?.focus({ preventScroll: true })
+  }, [])
+
+  useLayoutEffect(() => {
+    const overlay = overlayRef.current
+    if (!show || !overlay) return
+    if (pathname !== '/') {
+      finish()
       return
     }
 
-    // Re-assert here, not just at module load: StrictMode mounts, unmounts and
-    // remounts in dev, and the first unmount's cleanup releases the class.
-    document.documentElement.classList.add('is-intro')
-
-    const title = titleRef.current
-    const canvas = canvasRef.current
-    const svg = svgRef.current
-    const dot = dotRef.current
-    const dotCore = dotCoreRef.current
-    const status = statusRef.current
-    if (!title || !canvas || !svg || !dot || !dotCore || !status) {
-      release()
-      setGone(true)
+    const title = overlay.querySelector<HTMLElement>('.boot__title')
+    const target = document.querySelector<HTMLElement>('.home__line')
+    const signal = overlay.querySelector<HTMLElement>('.boot__signal')
+    const progress = overlay.querySelector<HTMLElement>('.boot__progress')
+    if (!title || !target || !signal || !progress) {
+      finish()
       return
     }
 
+    const root = document.documentElement
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
     let cancelled = false
-    let raf = 0
-    const timers: number[] = []
-    const anims: Animation[] = []
-    const wait = (ms: number) =>
-      new Promise<void>((res) => timers.push(window.setTimeout(res, ms)))
-    const play = (el: Element, frames: Keyframe[], opts: KeyframeAnimationOptions) => {
-      const a = el.animate(frames, { fill: 'both', ...opts })
-      anims.push(a)
-      return a
+    let stop = () => {}
+    root.classList.add('is-intro')
+    const timeout = window.setTimeout(finish, 3500)
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') finish()
+    }
+    const onPreference = () => {
+      if (preference.matches || motionReduced()) finish()
     }
 
-    const run = async () => {
-      if (document.fonts?.ready) await document.fonts.ready
+    window.addEventListener('keydown', onKeyDown)
+    window.addEventListener('resize', finish)
+    window.addEventListener(A11Y_EVENT, onPreference)
+    preference.addEventListener('change', onPreference)
+
+    // Collect the landing geometry after Geist loads so the headline can swap
+    // with the real one on the same frame.
+    void Promise.all([import('gsap'), document.fonts.ready]).then(([{ gsap }]) => {
       if (cancelled) return
 
-      // Phones get the same sequence at two-thirds speed: a thumb is waiting.
-      const k = window.innerWidth < 1100 ? 0.62 : 1
-      const IGNITE = IGNITE_MS * k, RUN = RUN_MS * k, LOCK = LOCK_MS * k, FLY = FLY_MS * k
-
-      const target = document.querySelector<HTMLElement>('.home__title')
-      const t = target?.getBoundingClientRect()
-
-      // Match the landing width exactly, so scale 1 IS the final layout.
-      const width = t?.width ?? Math.min(760, window.innerWidth * 0.86)
-      title.style.width = `${width}px`
-      canvas.style.width = `${width}px`
-      canvas.style.height = `${CANVAS_H}px`
-
-      const height = t?.height ?? title.offsetHeight
-      const scale = Math.min((window.innerWidth * 0.86) / width, 2.6)
-      const w = width * scale
-      const h = height * scale
-      const sx = (window.innerWidth - w) / 2
-      const sy = (window.innerHeight - h) / 2 - Math.min(96, window.innerHeight * 0.09)
-
-      const restTransform = `translate(${sx}px, ${sy}px) scale(${scale})`
-      const canvasTransform = `translate(${sx}px, ${sy + h + 44 * scale}px) scale(${scale})`
-      title.style.transform = restTransform
-      canvas.style.transform = canvasTransform
-      title.style.opacity = '1'
-      canvas.style.opacity = '1'
-
-      // ---- Lay the nodes out on the design canvas ----
-      // Node k sits with its centre at xs[k]; the run travels xs[0] -> xs[3].
-      const nodeEls = Array.from(canvas.querySelectorAll<HTMLElement>('.boot__n'))
-      const n = nodeEls.length
-      const xs = nodeEls.map((_, k) => NODE / 2 + (k * (width - NODE)) / (n - 1))
-      nodeEls.forEach((el, k) => {
-        el.style.left = `${xs[k] - NODE / 2}px`
-        el.style.top = `${NODE_Y - NODE / 2}px`
-      })
-
-      // Cables: one grey base path per gap, and one accent path on top whose
-      // dashoffset the run pays out. n8n draws these as gentle beziers.
-      svg.setAttribute('viewBox', `0 0 ${width} ${CANVAS_H}`)
-      svg.setAttribute('width', String(width))
-      svg.setAttribute('height', String(CANVAS_H))
-      const NS = 'http://www.w3.org/2000/svg'
-      svg.replaceChildren()
-      const cables: { live: SVGPathElement; len: number; from: number; to: number }[] = []
-      for (let k = 0; k < n - 1; k++) {
-        const x1 = xs[k] + NODE / 2
-        const x2 = xs[k + 1] - NODE / 2
-        const cx = (x2 - x1) * 0.5
-        const d = `M ${x1} ${NODE_Y} C ${x1 + cx} ${NODE_Y}, ${x2 - cx} ${NODE_Y}, ${x2} ${NODE_Y}`
-        const base = document.createElementNS(NS, 'path')
-        base.setAttribute('d', d)
-        base.setAttribute('class', 'boot__cable')
-        const live = document.createElementNS(NS, 'path')
-        live.setAttribute('d', d)
-        live.setAttribute('class', 'boot__cable boot__cable--live')
-        svg.append(base, live)
-        const len = live.getTotalLength()
-        live.style.strokeDasharray = `${len}`
-        live.style.strokeDashoffset = `${len}`
-        cables.push({ live, len, from: x1, to: x2 })
-        // The cable draws in with the ignition, base first.
-        play(base, [{ opacity: 0 }, { opacity: 1 }], {
-          duration: 420,
-          delay: 90 + k * 70,
-          easing: EASE_OUT,
-        })
+      const source = title.getBoundingClientRect()
+      const work = overlay.querySelector('.boot__workflow')
+      const rail = signal.parentElement
+      if (!rail || !work) {
+        finish()
+        return
       }
 
-      // Words: flex swallows the literal spaces, so the column gap is one
-      // measured space and the row is allowed to wrap. Same width, same face,
-      // same gap as the real headline, so it breaks on the same words (one
-      // line on phones too, see mobile-pass.css) and the flight lands on the
-      // same shape.
-      const wordEls = Array.from(title.querySelectorAll<HTMLElement>('.boot__word'))
-      const probe = document.createElement('span')
-      probe.className = 'boot__word'
-      probe.textContent = ' '
-      title.append(probe)
-      const space = probe.getBoundingClientRect().width / scale
-      probe.remove()
-      // One line: distribute the leftover exactly as the real headline does,
-      // which absorbs sub-pixel rounding that would otherwise force a wrap.
-      // More than one line: a natural space, and the row wraps like the h1.
-      const inked = wordEls.reduce((sum, el) => sum + el.getBoundingClientRect().width, 0) / scale
-      const fits = inked + (wordEls.length - 1) * space <= width + 0.5
-      title.style.columnGap = `${fits ? Math.max(0, (width - inked) / (wordEls.length - 1)) : space}px`
-      // Reveal in reading order, spread across the run.
-      const gates = wordEls.map((el, k) => ({
-        inner: el.querySelector<HTMLElement>('.boot__word-in'),
-        at: k / wordEls.length,
-        done: false,
-      }))
+      const flight = 1.79
+      const timeline = gsap.timeline({ onComplete: finish, defaults: { ease: 'power3.out' } })
+      stop = () => timeline.kill()
+      gsap.set(progress, { scaleX: 0, transformOrigin: 'left center' })
 
-      // ---- Ignition: nodes pop in, left to right ----
-      nodeEls.forEach((el, k) => {
-        play(
-          el,
-          [
-            { opacity: 0, transform: 'translateY(8px) scale(0.86)' },
-            { opacity: 1, transform: 'translateY(0) scale(1)' },
-          ],
-          { duration: 520, delay: k * 70, easing: EASE_SPRING },
-        )
-      })
-      play(
-        dotCore,
-        [
-          { opacity: 0, transform: 'scale(0.2)' },
-          { opacity: 1, transform: 'scale(1)' },
-        ],
-        { duration: 320, delay: 200, easing: EASE_SPRING },
-      )
-      play(status, [{ opacity: 0, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], {
-        duration: 420,
-        delay: 160,
-        easing: EASE_OUT,
-      })
-      await wait(IGNITE)
-      if (cancelled) return
-
-      // ---- The run: one progress value drives cables, dot, nodes and words ----
-      const x0 = xs[0]
-      const x1 = xs[n - 1]
-      const nodeAt = xs.map((x) => (x - x0) / (x1 - x0))
-      const nodeDone = nodeEls.map(() => false)
-      const succeed = (k: number) => {
-        nodeDone[k] = true
-        const el = nodeEls[k]
-        el.classList.add('is-done')
-        const badge = el.querySelector<HTMLElement>('.boot__n-check')
-        if (badge) {
-          play(
-            badge,
-            [
-              { opacity: 0, transform: 'scale(0.3)' },
-              { opacity: 1, transform: 'scale(1)' },
-            ],
-            { duration: 460, easing: EASE_SPRING },
-          )
-        }
-        const card = el.querySelector<HTMLElement>('.boot__n-card')
-        if (card) {
-          play(card, [{ transform: 'scale(1)' }, { transform: 'scale(1.08)' }, { transform: 'scale(1)' }], {
-            duration: 420,
-            easing: EASE_OUT,
-          })
-        }
+      const words = title.querySelectorAll('.boot__word-in')
+      timeline.fromTo(words[0], { yPercent: 105, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.5 }, 0)
+      if (words.length > 1) {
+        timeline.fromTo(Array.from(words).slice(1), { yPercent: 105, opacity: 0 }, {
+          yPercent: 0, opacity: 1, duration: 0.56,
+        }, 0.21)
       }
-      succeed(0)
+      timeline.fromTo(work, { opacity: 0 }, { opacity: 1, duration: 0.25 }, 0.04)
 
-      await new Promise<void>((res) => {
-        const start = performance.now()
-        const step = (now: number) => {
-          if (cancelled) return res()
-          const raw = Math.min(1, (now - start) / RUN)
-          const p = easeInOut(raw)
-          const x = x0 + p * (x1 - x0)
+      const cards = overlay.querySelectorAll<HTMLElement>('.boot__step')
+      STEPS.forEach(({ time }, index) => {
+        const card = cards[index]
+        const sketch = card.querySelector('.boot__sketch')
+        const mark = card.querySelector('.boot__step-check')
+        const fraction = index / (STEPS.length - 1)
+        const travel = time - (STEPS[index - 1]?.time ?? 0)
+        const beat = Math.min(0.31, travel)
 
-          dot.style.transform = `translate3d(${x}px, ${NODE_Y}px, 0)`
-
-          for (const c of cables) {
-            const f = Math.min(1, Math.max(0, (x - c.from) / (c.to - c.from)))
-            c.live.style.strokeDashoffset = `${c.len * (1 - f)}`
-          }
-          for (let k = 1; k < n - 1; k++) {
-            if (!nodeDone[k] && p >= nodeAt[k]) succeed(k)
-          }
-          for (const g of gates) {
-            if (!g.done && p >= g.at && g.inner) {
-              g.done = true
-              play(
-                g.inner,
-                [{ transform: 'translateY(132%)' }, { transform: 'translateY(0)' }],
-                { duration: 760, easing: EASE_OUT },
-              )
-            }
-          }
-
-          if (raw < 1) raf = requestAnimationFrame(step)
-          else res()
-        }
-        raf = requestAnimationFrame(step)
+        timeline.to(signal, { x: rail.clientWidth * fraction, duration: beat, ease: 'power2.inOut' }, time - beat)
+        timeline.to(progress, { scaleX: fraction, duration: beat, ease: 'power2.inOut' }, time - beat)
+        timeline.set(card, { attr: { 'data-ready': '' } }, time)
+        timeline.fromTo(card.querySelectorAll('.boot__detail'), { opacity: 0.3, y: 6 }, {
+          opacity: 1, y: 0, duration: 0.24, stagger: { amount: 0.1, from: 'start' },
+        }, time)
+        timeline.fromTo(mark, { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.19 }, time + 0.09)
+        timeline.fromTo(sketch, { scale: 0.95 }, { scale: 1, duration: 0.28 }, time)
       })
-      if (cancelled) return
 
-      // ---- Lock: the last node succeeds, the run reports done ----
-      play(dotCore, [{ opacity: 1 }, { opacity: 0 }], { duration: 160, easing: 'linear' })
-      succeed(n - 1)
-      status.classList.add('is-done')
-      const label = status.querySelector<HTMLElement>('.boot__status-text')
-      if (label) label.textContent = 'Workflow executed successfully'
-      await wait(LOCK)
-      if (cancelled) return
-
-      // ---- Handoff: the canvas falls away, the headline flies home ----
-      const canvasExit = play(
-        canvas,
-        [
-          { transform: canvasTransform, opacity: 1 },
-          { transform: `translate(${sx}px, ${sy + h + 72 * scale}px) scale(${scale})`, opacity: 0 },
-        ],
-        { duration: 420, easing: EASE_OUT },
-      )
-      const titleExit = t
-        ? play(
-            title,
-            [
-              { transform: restTransform },
-              { transform: `translate(${t.left}px, ${t.top}px) scale(1)` },
-            ],
-            { duration: FLY, easing: EASE_CAMERA },
-          )
-        : play(title, [{ opacity: 1 }, { opacity: 0 }], { duration: 420, easing: EASE_OUT })
-
-      // Swap both layers together when the headline lands. Cleanup can cancel
-      // either animation, so wait for both to settle before checking cancelled.
-      await Promise.allSettled([canvasExit.finished, titleExit.finished])
-      if (cancelled) return
-      release()
-      setGone(true)
-    }
-
-    void run()
+      timeline.fromTo(overlay.querySelector('.boot__launch-ring'), { scale: 0.95, opacity: 0.85 }, {
+        scale: 1.75, opacity: 0, duration: 0.5,
+      }, 1.4)
+      timeline.call(() => root.classList.add('is-intro-landing'), [], flight)
+      timeline.to([work, overlay.querySelector('.boot__backdrop')], { opacity: 0, duration: 0.33 }, flight)
+      timeline.to(title, {
+        x: () => target.getBoundingClientRect().left - source.left,
+        y: () => target.getBoundingClientRect().top - source.top,
+        scaleX: () => target.getBoundingClientRect().width / source.width,
+        scaleY: () => target.getBoundingClientRect().height / source.height,
+        duration: 0.64,
+        ease: 'power3.inOut',
+      }, flight)
+    }).catch(() => {
+      if (!cancelled) finish()
+    })
 
     return () => {
       cancelled = true
-      cancelAnimationFrame(raf)
-      timers.forEach(clearTimeout)
-      anims.forEach((a) => a.cancel())
-      release()
+      stop()
+      clearTimeout(timeout)
+      window.removeEventListener('keydown', onKeyDown)
+      window.removeEventListener('resize', finish)
+      window.removeEventListener(A11Y_EVENT, onPreference)
+      preference.removeEventListener('change', onPreference)
+      releasePage()
     }
-  }, [])
+  }, [finish, pathname, show])
 
-  if (gone) return null
+  if (!show) return null
 
   return (
-    <div className="boot" aria-hidden="true" role="presentation">
-      <div className="boot__title" ref={titleRef}>
-        {WORDS.map((word, i) => (
-          <span className="boot__word" key={`${word}-${i}`}>
-            <span className="boot__word-in">{word}</span>
-          </span>
-        ))}
-      </div>
-
-      <div className="boot__canvas" ref={canvasRef}>
-        <svg className="boot__cables" ref={svgRef} />
-
-        {STEPS.map((s) => (
-          <span key={s.label} className={`boot__n${s.trigger ? ' boot__n--trigger' : ''}`}>
-            <span className="boot__n-card">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                <path d={s.d} />
-              </svg>
-              <span className="boot__n-check">
-                <svg viewBox="0 0 24 24" width="9" height="9" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M5 12l5 5l9 -10" />
-                </svg>
-              </span>
-              <i className="boot__n-port boot__n-port--in" />
-              <i className="boot__n-port boot__n-port--out" />
+    <div className="boot" ref={overlayRef}>
+      <div className="boot__backdrop" aria-hidden="true" />
+      <div className="boot__art" aria-hidden="true">
+        <div className="boot__title">
+          {WORDS.map((word, index) => (
+            <span className="boot__word" key={index}>
+              <span className="boot__word-in">{index > 0 ? ' ' : ''}{word}</span>
             </span>
-            <span className="boot__n-label">{s.label}</span>
-          </span>
-        ))}
+          ))}
+        </div>
 
-        <i className="boot__dot" ref={dotRef}>
-          <i className="boot__dot-core" ref={dotCoreRef} />
-        </i>
-
-        <span className="boot__status" ref={statusRef}>
-          <i className="boot__status-dot" />
-          <span className="boot__status-text">Executing workflow</span>
-        </span>
+        <div className="boot__workflow">
+          <div className="boot__track">
+            <span className="boot__progress" />
+            <span className="boot__signal">
+              <span className="boot__launch-ring" />
+            </span>
+          </div>
+          <ol className="boot__steps">
+            {STEPS.map(({ label, art }) => (
+              <li className="boot__step" key={label}>
+                <span className="boot__pin" />
+                <div className={`boot__sketch boot__sketch--${art}`}>
+                  <span className="boot__detail" />
+                  <span className="boot__detail" />
+                  <span className="boot__detail" />
+                </div>
+                <span className="boot__step-label">
+                  {label}
+                  <Check className="boot__step-check" size={14} weight="bold" />
+                </span>
+              </li>
+            ))}
+          </ol>
+        </div>
       </div>
+
+      <button className="boot__skip" type="button" onClick={finish}>
+        Skip intro <ArrowRight size={16} aria-hidden="true" />
+      </button>
     </div>
   )
 }

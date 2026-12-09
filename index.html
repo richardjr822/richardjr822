@@ -45,9 +45,7 @@
           var previous = document.documentElement.dataset.theme;
           document.documentElement.dataset.theme = theme;
           var bar = document.querySelector('meta[name="theme-color"]');
-          var color = phone.matches
-            ? (theme === 'dark' ? '#12100E' : '#F4F4ED')
-            : (theme === 'dark' ? '#070B14' : '#FFFFFF');
+          var color = theme === 'dark' ? '#12100E' : phone.matches ? '#F4F4ED' : '#FFFFFF';
           if (bar) bar.setAttribute('content', color);
           if (previous && previous !== theme) {
             window.dispatchEvent(new CustomEvent('themechange', { detail: theme }));

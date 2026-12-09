@@ -22,8 +22,8 @@ import type { Icon } from '@/components/slab'
  * Autopilot
  *
  * A live example automation in a faux macOS window: node cards (play-shaped
- * trigger, orange-ringed decision gate), curved SVG bezier "cables" between them, and
- * glowing orange "signal" dots that travel ALONG each cable via GSAP
+ * trigger, blue-ringed decision gate), curved SVG bezier "cables" between them, and
+ * glowing blue "signal" dots that travel ALONG each cable via GSAP
  * MotionPathPlugin - so the flow visibly runs on a loop.
  *
  * Nodes are absolutely positioned on a fixed 900x520 design canvas (matching
@@ -271,7 +271,7 @@ export default function Autopilot({ compact = false, maxScale = 1 }: AutopilotPr
         const sig = document.createElementNS(SVGNS, 'circle')
         sig.setAttribute('r', dashed ? '3.2' : '4.4')
         sig.style.fill = 'var(--ap-loop)'
-        sig.setAttribute('filter', 'drop-shadow(0 0 5px rgba(255,122,26,.9))')
+        sig.style.filter = 'drop-shadow(0 0 5px color-mix(in srgb, var(--ap-loop) 90%, transparent))'
         sigSvg.appendChild(sig)
         const len = path.getTotalLength ? path.getTotalLength() : 360
         const dur = Math.min(7, Math.max(2.4, len / 95))
