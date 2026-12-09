@@ -181,7 +181,11 @@
 }
 
 @media (min-width: 1100px) {
-  .pgrid.agrid { overflow-y: auto; }
+  .pgrid.agrid {
+    grid-template-rows: auto auto;
+    align-content: start;
+    overflow-y: auto;
+  }
 }
 
 @media (max-width: 639px) {

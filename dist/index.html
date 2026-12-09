@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <!-- viewport-fit=cover: without it every env(safe-area-inset-*) the phone
@@ -13,7 +13,7 @@
     <!-- The browser bar takes the page colour (--page-bg per theme); the inline
          theme script below and lib/theme.ts keep it in step with the toggle.
          Literal hex here only because this runs before any stylesheet loads. -->
-    <meta name="theme-color" content="#FFFFFF" />
+    <meta name="theme-color" content="#12100E" />
     <!-- <link rel="canonical" href="https://yoursite.com/" /> -->
 
     <link rel="icon" type="image/x-icon" href="/workstation-monochrome.ico" sizes="16x16 32x32 48x48" />
@@ -34,31 +34,26 @@
     <!-- <meta property="og:image" content="https://yoursite.com/share.png" /> -->
     <meta name="twitter:card" content="summary_large_image" />
 
-    <!-- Use the layout's default palette until the visitor selects a theme. -->
+    <!-- Restore the visitor's theme before the first paint. -->
     <script>
       (function () {
+        var root = document.documentElement;
+        var bar = document.querySelector('meta[name="theme-color"]');
         var phone = window.matchMedia('(max-width: 1099px)');
-        function applyDefaultTheme() {
-          var saved;
-          try { saved = localStorage.getItem('theme'); } catch (e) {}
-          var theme = saved === 'dark' || saved === 'light' ? saved : phone.matches ? 'dark' : 'light';
-          var previous = document.documentElement.dataset.theme;
-          document.documentElement.dataset.theme = theme;
-          var bar = document.querySelector('meta[name="theme-color"]');
-          var color = phone.matches
-            ? (theme === 'dark' ? '#12100E' : '#F4F4ED')
-            : (theme === 'dark' ? '#070B14' : '#FFFFFF');
-          if (bar) bar.setAttribute('content', color);
-          if (previous && previous !== theme) {
-            window.dispatchEvent(new CustomEvent('themechange', { detail: theme }));
-          }
+        var saved;
+        try { saved = localStorage.getItem('theme'); } catch (e) {}
+        if (saved === 'light') {
+          root.dataset.theme = 'light';
+          bar.setAttribute('content', phone.matches ? '#F4F4ED' : '#FFFFFF');
         }
-        applyDefaultTheme();
-        phone.addEventListener('change', applyDefaultTheme);
+        phone.addEventListener('change', function () {
+          var color = getComputedStyle(root).getPropertyValue('--page-bg').trim();
+          if (color) bar.setAttribute('content', color);
+        });
       })();
     </script>
-    <script type="module" crossorigin src="/assets/index-DmAhfMbS.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-BhSdGVEQ.css">
+    <script type="module" crossorigin src="/assets/index-DZOZ8Is5.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-gDuD6PaF.css">
   </head>
   <body>
     <div id="root"></div>

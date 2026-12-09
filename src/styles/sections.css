@@ -374,7 +374,7 @@
 /* ==========================================================================
    TOOLS MARQUEE
    ==========================================================================
-   Contained white bar under the hero. Horizontal margin keeps the bar off
+   Contained bar under the hero. Horizontal margin keeps the bar off
    the viewport edges so it reads as a floating element instead of a full
    edge-to-edge band. Subtle rounded corners + hairline border + soft shadow
    give it a floating card feel. */
@@ -400,6 +400,11 @@
   /* Seamless loop: list is doubled in JSX, -50% lands on the seam. */
   animation: marquee 80s linear infinite;
   will-change: transform;
+}
+
+[data-theme='dark'] .tools-marquee {
+  --tools-monochrome: var(--navy);
+  --tools-tile-bg: var(--white);
 }
 .tools-marquee:hover .tools-marquee__track {
   /* Pause-on-hover lets visitors actually read the list without dark-patterning
@@ -428,7 +433,7 @@
   transform: translateY(-50%);
   width: 1px;
   height: 22px;
-  background: rgba(11, 30, 63, 0.1);
+  background: var(--divider);
 }
 .tools-marquee__item:last-child::after {
   display: none;
