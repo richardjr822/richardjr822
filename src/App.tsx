@@ -1,14 +1,13 @@
 import { lazy, Suspense, useState, useEffect, useLayoutEffect, useRef } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
-import TabBar from '@/components/TabBar'
-import QuickMenu from '@/components/QuickMenu'
+import { MobileHeader } from '@/components/HomeMobile'
 import Rail from '@/components/Rail'
 import IntroOverlay from '@/components/IntroOverlay'
 import CursorRing from '@/components/CursorRing'
 import AccessMenu from '@/components/AccessMenu'
 import { motionReduced } from '@/lib/a11y'
 import { useLenis, SCROLLER_ID } from '@/hooks/useLenis'
-import { useIsPhone } from '@/hooks/useMediaQuery'
+import { PHONE_QUERY, useIsPhone } from '@/hooks/useMediaQuery'
 import { getPerfTier, watchFrameHealth, PERF_TIER_EVENT } from '@/lib/perf'
 
 // Lazy-load HeroCanvas so the 118KB Three.js bundle is fetched only
@@ -33,17 +32,19 @@ export default function App() {
   const { pathname } = useLocation()
   const FIXED_ROUTES = ['/', '/projects', '/about', '/contact']
   const isFixed = FIXED_ROUTES.includes(pathname)
-  // Below the shell breakpoint the rail is gone: a bottom tab bar navigates,
-  // the QuickMenu (theme + accessibility) floats top-right on every page but
-  // Home (whose profile header carries it), and the visits widget folds into
-  // that header.
   const phone = useIsPhone()
   const panelRef = useRef<HTMLElement>(null)
 
-  // The panel is the scroller, so a route change has to reset it by hand -
-  // the browser only restores scroll on the document.
+  useLayoutEffect(() => {
+    if (window.matchMedia(PHONE_QUERY).matches) {
+      window.scrollTo({ top: 0, behavior: 'instant' })
+    }
+  }, [pathname])
+
   useEffect(() => {
-    panelRef.current?.scrollTo({ top: 0, behavior: 'auto' })
+    if (!window.matchMedia(PHONE_QUERY).matches) {
+      panelRef.current?.scrollTo({ top: 0, behavior: 'auto' })
+    }
   }, [pathname])
 
   // From the first route change on, a page that mounts rises into place
@@ -97,14 +98,14 @@ export default function App() {
       <IntroOverlay />
       <CursorRing />
       <a href={`#${SCROLLER_ID}`} className="skip-link">Skip to main content</a>
-      {shouldLoadCanvas && perfTier !== 'low' && (
+      {!phone && shouldLoadCanvas && perfTier !== 'low' && (
         <Suspense fallback={null}>
           <HeroCanvas />
         </Suspense>
       )}
-      {phone && pathname !== '/' && <QuickMenu className="qmenu--float" />}
+      {phone && <MobileHeader key={pathname} />}
       <div className="shell">
-        <Rail accessMenu={!phone && <AccessMenu />} />
+        {!phone && <Rail accessMenu={<AccessMenu />} />}
         <main
           ref={panelRef}
           id={SCROLLER_ID}
@@ -116,7 +117,6 @@ export default function App() {
           </Suspense>
         </main>
       </div>
-      {phone && <TabBar />}
       {phone && <AccessMenu />}
     </>
   )

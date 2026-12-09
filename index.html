@@ -34,20 +34,27 @@
     <!-- <meta property="og:image" content="https://yoursite.com/share.png" /> -->
     <meta name="twitter:card" content="summary_large_image" />
 
-    <!-- Theme before first paint: no flash of the wrong palette. Default is
-         light; dark is the visitor's opt-in, persisted in localStorage. -->
+    <!-- Use the layout's default palette until the visitor selects a theme. -->
     <script>
       (function () {
-        try {
-          document.documentElement.dataset.theme =
-            localStorage.getItem('theme') === 'dark' ? 'dark' : 'light';
-        } catch (e) {
-          document.documentElement.dataset.theme = 'light';
-        }
-        if (document.documentElement.dataset.theme === 'dark') {
+        var phone = window.matchMedia('(max-width: 1099px)');
+        function applyDefaultTheme() {
+          var saved;
+          try { saved = localStorage.getItem('theme'); } catch (e) {}
+          var theme = saved === 'dark' || saved === 'light' ? saved : phone.matches ? 'dark' : 'light';
+          var previous = document.documentElement.dataset.theme;
+          document.documentElement.dataset.theme = theme;
           var bar = document.querySelector('meta[name="theme-color"]');
-          if (bar) bar.setAttribute('content', '#070B14');
+          var color = phone.matches
+            ? (theme === 'dark' ? '#12100E' : '#F4F4ED')
+            : (theme === 'dark' ? '#070B14' : '#FFFFFF');
+          if (bar) bar.setAttribute('content', color);
+          if (previous && previous !== theme) {
+            window.dispatchEvent(new CustomEvent('themechange', { detail: theme }));
+          }
         }
+        applyDefaultTheme();
+        phone.addEventListener('change', applyDefaultTheme);
       })();
     </script>
   </head>

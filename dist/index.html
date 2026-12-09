@@ -6,53 +6,59 @@
          shell pads with is 0. -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 
-    <!-- PLACEHOLDER - SEO. Replace the title, description, URLs and share image. -->
-    <title>Your Name - Your Title</title>
-    <meta name="description" content="PLACEHOLDER - one sentence on what you do and who you do it for." />
-    <meta name="author" content="Your Name" />
+    <title>Richard B. Del Carmen Jr. | Web Developer</title>
+    <meta name="description" content="Portfolio of Richard B. Del Carmen Jr., an IT student and web developer in Olongapo City, Philippines." />
+    <meta name="author" content="Richard B. Del Carmen Jr." />
     <meta name="robots" content="index, follow, max-image-preview:large" />
-    <!-- The browser bar takes the page colour (--cream per theme); the inline
+    <!-- The browser bar takes the page colour (--page-bg per theme); the inline
          theme script below and lib/theme.ts keep it in step with the toggle.
          Literal hex here only because this runs before any stylesheet loads. -->
-    <meta name="theme-color" content="#F4F4ED" />
+    <meta name="theme-color" content="#FFFFFF" />
     <!-- <link rel="canonical" href="https://yoursite.com/" /> -->
 
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/x-icon" href="/workstation-monochrome.ico" sizes="16x16 32x32 48x48" />
 
     <meta http-equiv="X-Content-Type-Options" content="nosniff" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
 
     <!-- The rail avatar is above the fold on every desktop route. Keep this in
          sync with profile.avatarSrc in src/data/profile.ts. -->
-    <link rel="preload" as="image" href="/avatar.svg" fetchpriority="high" media="(min-width: 1100px)" />
+    <link rel="preload" as="image" href="/profile.webp" fetchpriority="high" media="(min-width: 1100px)" />
 
     <!-- Open Graph / social share. og:image must be an absolute URL once you deploy. -->
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Your Name" />
-    <meta property="og:title" content="Your Name - Your Title" />
-    <meta property="og:description" content="PLACEHOLDER - one sentence on what you do and who you do it for." />
+    <meta property="og:site_name" content="Richard B. Del Carmen Jr." />
+    <meta property="og:title" content="Richard B. Del Carmen Jr. | Web Developer" />
+    <meta property="og:description" content="Portfolio of Richard B. Del Carmen Jr., an IT student and web developer in Olongapo City, Philippines." />
     <!-- <meta property="og:url" content="https://yoursite.com/" /> -->
     <!-- <meta property="og:image" content="https://yoursite.com/share.png" /> -->
     <meta name="twitter:card" content="summary_large_image" />
 
-    <!-- Theme before first paint: no flash of the wrong palette. Default is
-         light; dark is the visitor's opt-in, persisted in localStorage. -->
+    <!-- Use the layout's default palette until the visitor selects a theme. -->
     <script>
       (function () {
-        try {
-          document.documentElement.dataset.theme =
-            localStorage.getItem('theme') === 'dark' ? 'dark' : 'light';
-        } catch (e) {
-          document.documentElement.dataset.theme = 'light';
-        }
-        if (document.documentElement.dataset.theme === 'dark') {
+        var phone = window.matchMedia('(max-width: 1099px)');
+        function applyDefaultTheme() {
+          var saved;
+          try { saved = localStorage.getItem('theme'); } catch (e) {}
+          var theme = saved === 'dark' || saved === 'light' ? saved : phone.matches ? 'dark' : 'light';
+          var previous = document.documentElement.dataset.theme;
+          document.documentElement.dataset.theme = theme;
           var bar = document.querySelector('meta[name="theme-color"]');
-          if (bar) bar.setAttribute('content', '#070B14');
+          var color = phone.matches
+            ? (theme === 'dark' ? '#12100E' : '#F4F4ED')
+            : (theme === 'dark' ? '#070B14' : '#FFFFFF');
+          if (bar) bar.setAttribute('content', color);
+          if (previous && previous !== theme) {
+            window.dispatchEvent(new CustomEvent('themechange', { detail: theme }));
+          }
         }
+        applyDefaultTheme();
+        phone.addEventListener('change', applyDefaultTheme);
       })();
     </script>
-    <script type="module" crossorigin src="/assets/index-CHLkuBd0.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-DClghXR9.css">
+    <script type="module" crossorigin src="/assets/index-zvrsOM_h.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-BNGVNsDo.css">
   </head>
   <body>
     <div id="root"></div>

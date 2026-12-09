@@ -236,45 +236,27 @@ html:not(.is-intro) .boot { visibility: hidden; }
 /* Keep the shell laid out so the overlay can measure the real headline.
    The page and the flying headline swap visibility in the same frame. */
 @media (prefers-reduced-motion: no-preference) {
-  html.is-intro .shell,
-  html.is-intro .tabbar { visibility: hidden; }
+  html.is-intro .shell { visibility: hidden; }
 }
 
 html.is-intro .home__cta,
 html.is-intro .home__lede,
 html.is-intro .home__glass,
-html.is-intro .nav,
-html.is-intro .hprofile,
-html.is-intro .hstats,
-html.is-intro .hsec,
-html.is-intro .htiles,
-html.is-intro .hproof,
-html.is-intro .tabbar {
+html.is-intro .nav {
   opacity: 0;
   transform: translateY(14px);
 }
-/* The bar is fixed at the bottom; it rises into place instead. */
-html.is-intro .tabbar { transform: translateY(24px); }
 
 .home__cta,
 .home__lede,
 .home__glass,
-.nav,
-.hprofile,
-.hstats,
-.hsec,
-.htiles,
-.hproof,
-.tabbar {
+.nav {
   transition:
     opacity 620ms var(--ease-out),
     transform 760ms var(--ease-out);
 }
 .home__lede { transition-delay: 60ms; }
 .home__glass { transition-delay: 150ms; }
-.hstats { transition-delay: 100ms; }
-.hsec, .htiles, .hproof { transition-delay: 220ms; }
-.tabbar { transition-delay: 260ms; }
 
 /* The rail column assembles itself rather than fading in as a slab: each row
    arrives on its own beat, left to right, so the eye reads it as one hand
@@ -306,12 +288,6 @@ html.is-intro .rail__inner > * {
   html.is-intro .home__lede,
   html.is-intro .home__glass,
   html.is-intro .nav,
-  html.is-intro .hprofile,
-  html.is-intro .hstats,
-  html.is-intro .hsec,
-  html.is-intro .htiles,
-  html.is-intro .hproof,
-  html.is-intro .tabbar,
   html.is-intro .rail__inner > * {
     opacity: 1;
     transform: none;

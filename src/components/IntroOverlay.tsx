@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { profile } from '@/data/profile'
+import { PHONE_QUERY } from '@/hooks/useMediaQuery'
 
 /**
  * IntroOverlay - "the workflow writes the line".
@@ -57,6 +58,7 @@ const STEPS = [
 
 const shouldRun =
   typeof window !== 'undefined' &&
+  !window.matchMedia(PHONE_QUERY).matches &&
   !window.matchMedia('(prefers-reduced-motion: reduce)').matches &&
   window.location.pathname === '/'
 

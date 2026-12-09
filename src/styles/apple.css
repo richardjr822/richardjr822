@@ -377,8 +377,6 @@ body {
   .pgrid__lede,
   .view__lede { font-weight: 500; line-height: 1.5; letter-spacing: 0.002em; }
   .pgrid__eyebrow { letter-spacing: 0.08em; }
-  .hprofile__name { letter-spacing: -0.018em; }
-  .hprofile__handle { letter-spacing: 0.004em; }
 
   /* ---------- Touch targets: instant, on the press ---------- */
   .bento__card,

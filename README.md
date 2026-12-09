@@ -12,13 +12,7 @@ Straight from this repo, placeholders and all.
 
 ![Desktop: profile rail on the left, headline, tools marquee and a bento grid of project, about, credential, services and testimonial cards](docs/screenshots/desktop.png)
 
-**Phone** - an app-style layout: a floating tab bar, a glance widget for your stats, app-icon tools and swipeable shelf cards. Light and dark.
-
-<p>
-  <img src="docs/screenshots/mobile-light.png" alt="Phone, light theme: profile header, one-line headline, stats widget, tools row and explore cards above a floating tab bar" width="300">
-  &nbsp;&nbsp;
-  <img src="docs/screenshots/mobile-dark.png" alt="Phone, dark theme: the same Home screen on a navy background" width="300">
-</p>
+**Phone** - a portrait-led home page, a sticky header with a navigation menu, and a vertical Explore list. Dark is the default until a visitor picks a theme.
 
 ## Run it
 
@@ -36,7 +30,7 @@ Every spot that needs your content says **PLACEHOLDER** and describes what goes 
 | What | Where |
 |---|---|
 | Name, handle, photo, email, socials, Home headline, phone stats and their icons | `src/data/profile.ts` (start here) |
-| Phone headline size (holds your headline on one line) | `--headline-em` in `src/styles/mobile-pass.css` - the comment there shows how to measure it |
+| Phone hero and headline | `src/components/HomeMobile.tsx` and `src/styles/mobile-app.css` |
 | Your photo | `public/avatar.svg` (or point `avatarSrc` at a `.webp`/`.png`) |
 | Page headlines and copy | the top of each page component: `ProjectsGrid`, `ServicesGrid`, `TestimonialsGrid`, `AboutGrid`, `ContactGrid` in `src/components/` |
 | Funnel pages and websites (the 3D carousel) | `src/data/funnels.ts` + HTML files in `public/funnels/` and `public/samples/` |
@@ -60,7 +54,7 @@ To regenerate the placeholder pages: `node scripts/make-placeholder-sites.mjs`.
 ## Notes
 
 - The background shader measures the visitor's frame rate and steps down on slow machines (`src/lib/perf.ts`). Keep any large `backdrop-filter` blur off the layers above it, because blur over an animated canvas is the most expensive thing on the page.
-- From 1100px down, the site switches to the phone layout. `src/styles/mobile-app.css` owns its components (`TabBar`, `QuickMenu`, `HomeMobile`); `src/styles/mobile-pass.css` holds the motion (the tab pill, the bar hiding on scroll, page arrival, tile depth) and the native-feel fixes. Everything respects `prefers-reduced-motion` and the site's own Reduce motion switch.
+- Below 1100px, `src/styles/mobile-app.css` styles the mobile header, menu, home, and stacked subpages. `src/styles/mobile-pass.css` covers touch controls, route transitions, and accessibility positioning.
 - Anything new you add above the fold on Home must join the intro hold-back list in `src/styles/boot.css`. Otherwise it shows through the intro animation.
 
 ## Credits

@@ -1,23 +1,13 @@
 import { useCallback, useEffect, useId, useRef, useState, type FocusEvent } from 'react'
-import { PersonArmsSpread, CaretRight, DotsThree } from '@/components/slab'
+import { NavLink } from 'react-router-dom'
+import { PersonArmsSpread, CaretRight, ListBullets, X } from '@/components/slab'
 import ThemeGlyph from './ThemeGlyph'
+import { RAIL_LINKS } from './Rail'
 import { A11Y_OPEN_EVENT } from './AccessMenu'
 import { getTheme, toggleTheme, type Theme } from '@/lib/theme'
 import { useDismiss, type DismissReason } from '@/hooks/useDismiss'
 
-/**
- * The phone's one header control: a "more" button whose panel grows out of it
- * (transform-origin top right) with the theme switch and the way into the
- * accessibility panel. It replaces the two loose circles - Apple groups the
- * controls a screen shares behind one button instead of lining them up.
- *
- * A disclosure, not an ARIA menu: two controls do not earn arrow-key roving
- * focus, and `role="menu"` would promise it. The theme row is a real switch.
- *
- * Rendered in Home's profile header and floating top-right on every other
- * page (App decides). Below 1100px only; the rail carries both on desktop.
- */
-export default function QuickMenu({ className = '' }: { className?: string }) {
+export default function QuickMenu() {
   const [open, setOpen] = useState(false)
   const [theme, setThemeState] = useState<Theme>(getTheme)
   const rootRef = useRef<HTMLDivElement>(null)
@@ -48,7 +38,7 @@ export default function QuickMenu({ className = '' }: { className?: string }) {
   }
 
   return (
-    <div className={`qmenu ${className}`.trim()} ref={rootRef} onBlur={onBlur}>
+    <div className="qmenu" ref={rootRef} onBlur={onBlur}>
       <button
         type="button"
         className="qmenu__button"
@@ -56,12 +46,21 @@ export default function QuickMenu({ className = '' }: { className?: string }) {
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-controls={panelId}
-        aria-label="Theme and accessibility"
+        aria-label={open ? 'Close menu' : 'Open menu'}
       >
-        <DotsThree size={22} weight="bold" aria-hidden="true" />
+        {open ? <X size={24} aria-hidden="true" /> : <ListBullets size={26} aria-hidden="true" />}
       </button>
 
       <div id={panelId} className={`qmenu__panel${open ? ' is-open' : ''}`} inert={!open || undefined}>
+        <nav aria-label="Primary navigation">
+          {RAIL_LINKS.map(({ to, label }) => (
+            <NavLink key={to} to={to} end className="qmenu__link" onClick={() => setOpen(false)}>
+              {label}
+              <CaretRight size={16} aria-hidden="true" />
+            </NavLink>
+          ))}
+        </nav>
+        <span className="qmenu__sep" aria-hidden="true" />
         <button
           type="button"
           role="switch"

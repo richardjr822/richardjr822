@@ -184,19 +184,6 @@
   .pgrid.agrid { overflow-y: auto; }
 }
 
-@media (max-width: 1099px) {
-  .shell__panel:has(> .agrid) {
-    --about-tab-space: calc(78px + env(safe-area-inset-bottom, 0px));
-    padding-bottom: var(--about-tab-space);
-  }
-
-  .pgrid.agrid {
-    height: calc(100dvh - var(--about-tab-space));
-    min-height: min-content;
-    padding-top: calc(clamp(12px, 2.8dvh, 22px) + env(safe-area-inset-top, 0px));
-  }
-}
-
 @media (max-width: 639px) {
   .agrid__glass {
     grid-template-columns: minmax(0, 1fr);

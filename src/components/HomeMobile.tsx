@@ -1,91 +1,110 @@
 import { Link } from 'react-router-dom'
-import { SealCheck, Stack } from '@/components/slab'
-import ProjectShowcase from './ProjectShowcase'
+import { ArrowDown, CaretRight } from '@/components/slab'
 import { profile } from '@/data/profile'
-import { services } from '@/data/services'
 import QuickMenu from './QuickMenu'
+import ToolsMarquee from './ToolsMarquee'
 
-/**
- * Home on a phone, the parts the rail and the bento used to carry:
- *
- *   HomeProfile  avatar, name, verified mark, handle and the QuickMenu
- *                (theme + accessibility) - the rail's identity block, laid flat
- *   HomeStats    three proof facts (profile.stats), each named by a glyph so
- *                it reads at a glance
- *   HomeExplore  project, services, and about cards in a snap row
- */
+const exploreLinks = [
+  {
+    to: '/projects',
+    label: 'Projects',
+    title: 'Web projects I helped build',
+    description: 'See my work on school enrollment and academic publishing.',
+  },
+  {
+    to: '/services',
+    label: 'Services',
+    title: 'How I can help',
+    description: 'Web development, digital project management, and support.',
+  },
+  {
+    to: '/about',
+    label: 'About',
+    title: `Hi, I'm ${profile.firstName}.`,
+    description: 'My background, training, and approach to building for the web.',
+  },
+]
 
-export function HomeProfile() {
+export function MobileHeader() {
   return (
-    <header className="hprofile">
-      <img className="hprofile__avatar" src={profile.avatarSrc} alt="" width={56} height={56} />
-      <div className="hprofile__who">
-        <span className="hprofile__name">
-          {profile.name}
-          <SealCheck size={16} weight="fill" className="hprofile__verified" aria-label={profile.verifiedLabel} />
+    <header className="mobile-header">
+      <Link className="mobile-header__brand" to="/" aria-label={`${profile.name} home`}>
+        <img src={profile.avatarSrc} alt="" width={32} height={32} />
+        <span>
+          <strong>{profile.name}</strong>
+          <small>{profile.handle}</small>
         </span>
-        <span className="hprofile__handle">
-          {profile.handle} · {profile.role}
-        </span>
-      </div>
-      <QuickMenu className="hprofile__menu" />
+      </Link>
+      <QuickMenu />
     </header>
   )
 }
 
-export function HomeStats() {
+function SocialLinks() {
   return (
-    <ul className="hstats" role="list">
-      {profile.stats.map(({ value, label, Icon }, i) => (
-        <li key={i}>
-          <Icon className="hstats__icon" size={18} weight="duotone" aria-hidden="true" />
-          <b className="hstats__value">{value}</b>
-          <span className="hstats__label">{label}</span>
+    <ul className="mobile-socials" aria-label="Social profiles" role="list">
+      {profile.socials.map(({ label, href, iconPath }) => (
+        <li key={label}>
+          <a href={href} aria-label={label} target="_blank" rel="noreferrer">
+            <img src={iconPath} alt="" width={17} height={17} />
+          </a>
         </li>
       ))}
     </ul>
   )
 }
 
-const TILES = [
-  {
-    n: '02',
-    label: 'Services',
-    to: '/services',
-    title: 'How I can help',
-    desc: new Intl.ListFormat('en').format(services.map(({ title }) => title)) + '.',
-    Icon: Stack,
-  },
-  { n: '03', label: 'About', to: '/about', title: `Hi, I'm ${profile.firstName}.`, desc: 'IT student at Gordon College.', img: profile.avatarSrc },
-] as const
-
-export function HomeExplore() {
+export default function HomeMobile() {
   return (
-    <>
-      <div className="hsec">
-        <h2 className="hsec__title">Explore</h2>
+    <section className="home mobile-home" aria-labelledby="home-title">
+      <div className="mobile-home__hero">
+        <div className="mobile-home__photo">
+          <img src={profile.hero.portraitSrc} alt={profile.hero.portraitAlt}
+            width={600} height={600} fetchPriority="high" />
+        </div>
+        <div className="mobile-home__intro">
+          <p className="mobile-home__eyebrow">{profile.role}</p>
+          <h1 id="home-title">Building for<br />a better <span>web.</span></h1>
+          <p className="mobile-home__lede">{profile.hero.body}</p>
+          <SocialLinks />
+          <div className="mobile-home__actions">
+            <Link to="/contact">Get in touch</Link>
+            <a href="#explore"><ArrowDown size={17} aria-hidden="true" /> Explore my work</a>
+          </div>
+        </div>
       </div>
-      <ul className="htiles" role="list">
-        <li className="htile htile--projects">
-          <ProjectShowcase />
-        </li>
-        {TILES.map((t) => (
-          <li key={t.to}>
-            <Link to={t.to} className="htile">
-              {'img' in t ? (
-                <span className="htile__media"><img className="htile__img" src={t.img} alt="" loading="lazy" /></span>
-              ) : (
-                <span className="htile__media htile__glyph"><t.Icon size={52} weight="duotone" aria-hidden="true" /></span>
-              )}
-              <span className="htile__body">
-                <span className="htile__n">{t.n} {t.label}</span>
-                <span className="htile__title">{t.title}</span>
-                <span className="htile__desc">{t.desc}</span>
-              </span>
-            </Link>
-          </li>
+
+      <section className="mobile-home__section" id="explore" aria-labelledby="explore-title">
+        <h2 className="mobile-home__heading" id="explore-title">Explore</h2>
+        <ul className="mobile-explore" role="list">
+          {exploreLinks.map(({ to, label, title, description }) => (
+            <li key={to}>
+              <Link to={to}>
+                <span className="mobile-explore__label">{label}</span>
+                <h3>{title}</h3>
+                <p>{description}</p>
+                <CaretRight size={16} aria-hidden="true" />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="mobile-home__section" aria-labelledby="tools-title">
+        <h2 className="mobile-home__heading" id="tools-title">Tools I work with</h2>
+        <ToolsMarquee />
+      </section>
+
+      <ul className="mobile-home__stats" aria-label="At a glance" role="list">
+        {profile.stats.map(({ value, label }) => (
+          <li key={label}><strong>{value}</strong><span>{label}</span></li>
         ))}
       </ul>
-    </>
+
+      <footer className="mobile-home__footer">
+        <SocialLinks />
+        <span>© {new Date().getFullYear()} {profile.name}</span>
+      </footer>
+    </section>
   )
 }

@@ -8,6 +8,7 @@ type Props = {
   screenshots: readonly ProjectScreenshot[]
   startIndex?: number
   suspended?: boolean
+  horizontalPreview?: boolean
   onClose?: () => void
 }
 
@@ -16,7 +17,7 @@ function subscribeMotion(listener: () => void) {
   return () => window.removeEventListener(A11Y_EVENT, listener)
 }
 
-export default function ScreenshotReel({ screenshots, startIndex = 0, suspended, onClose }: Props) {
+export default function ScreenshotReel({ screenshots, startIndex = 0, suspended, horizontalPreview = false, onClose }: Props) {
   const viewportRef = useRef<HTMLDivElement>(null)
   const trackRef = useRef<HTMLDivElement>(null)
   const player = useRef<Animation | null>(null)
@@ -35,7 +36,7 @@ export default function ScreenshotReel({ screenshots, startIndex = 0, suspended,
 
     // Identical groups carry the next screenshots into view across the seam.
     const duration = count === 1 ? 7000 : count * (viewer ? 7000 : 4500)
-    const axis = viewer ? 'X' : 'Y'
+    const axis = viewer || horizontalPreview ? 'X' : 'Y'
     const transforms = count === 1
       ? [`translate${axis}(-2%) scale(${viewer ? 0.96 : 1.05})`, `translate${axis}(2%) scale(${viewer ? 0.96 : 1.05})`]
       : ['none', `translate${axis}(calc(-100% / 3))`]
@@ -97,7 +98,7 @@ export default function ScreenshotReel({ screenshots, startIndex = 0, suspended,
       animation.cancel()
       player.current = null
     }
-  }, [count, startIndex, viewer])
+  }, [count, startIndex, viewer, horizontalPreview])
 
   useEffect(() => {
     const update = () => {
@@ -107,10 +108,11 @@ export default function ScreenshotReel({ screenshots, startIndex = 0, suspended,
     update()
     document.addEventListener('visibilitychange', update)
     return () => document.removeEventListener('visibilitychange', update)
-  }, [reduced, suspended, count, startIndex, viewer])
+  }, [reduced, suspended, count, startIndex, viewer, horizontalPreview])
 
   return (
-    <div className={viewer ? 'screenshot-reel screenshot-reel--viewer' : 'screenshot-reel'} data-single={count === 1 || undefined}>
+    <div className={viewer ? 'screenshot-reel screenshot-reel--viewer' : 'screenshot-reel'}
+      data-single={count === 1 || undefined} data-horizontal-preview={horizontalPreview || undefined}>
       <div ref={viewportRef} className="screenshot-reel__viewport">
         <div ref={trackRef} className="screenshot-reel__track">
           {(count === 1 ? [0] : [0, 1, 2]).map(copy => (

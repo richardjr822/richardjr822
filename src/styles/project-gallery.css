@@ -38,6 +38,28 @@ html:has(.project-gallery[open]) { overflow: hidden; }
   border-radius: 8px;
 }
 
+@media (max-width: 1099px) {
+  .screenshot-reel[data-horizontal-preview] .screenshot-reel__viewport {
+    height: clamp(128px, 34vw, 205px);
+    mask-image: linear-gradient(to right, transparent, black 4%, black 94%, transparent);
+  }
+
+  .screenshot-reel[data-horizontal-preview] :is(.screenshot-reel__track, .screenshot-reel__group) {
+    flex-direction: row;
+    width: max-content;
+    height: 100%;
+  }
+
+  .screenshot-reel[data-horizontal-preview] .screenshot-reel__group { padding: 0 8px 0 0; }
+
+  .screenshot-reel[data-horizontal-preview] img {
+    width: auto;
+    max-width: none;
+    height: 100%;
+    object-fit: contain;
+  }
+}
+
 .screenshot-reel--viewer .screenshot-reel__viewport {
   height: auto;
   mask-image: none;

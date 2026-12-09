@@ -1,11 +1,13 @@
 import { useRef, useState } from 'react'
 import { CursorClick, Globe, GraduationCap } from '@/components/slab'
 import { caseStudies, type CaseStudy } from '@/data/case-studies'
+import { useIsPhone } from '@/hooks/useMediaQuery'
 import ProjectGallery from './ProjectGallery'
 import ScreenshotReel from './ScreenshotReel'
 
-function ProjectCard({ project }: { project: CaseStudy }) {
+function ProjectCard({ project, phone }: { project: CaseStudy; phone: boolean }) {
   const screenshots = project.screenshots ?? [project.screenshot]
+  const horizontal = phone && screenshots.length > 1
   const Icon = project.id === 'tshs-sems' ? GraduationCap : Globe
   const [openIndex, setOpenIndex] = useState<number | null>(null)
   const opener = useRef<HTMLButtonElement | null>(null)
@@ -17,12 +19,16 @@ function ProjectCard({ project }: { project: CaseStudy }) {
     const bounds = viewport.getBoundingClientRect()
     const clickedPreview = event.detail > 0 && event.clientX >= bounds.left && event.clientX <= bounds.right &&
       event.clientY >= bounds.top && event.clientY <= bounds.bottom
-    const y = clickedPreview ? event.clientY : bounds.top + bounds.height / 2
+    const point = horizontal
+      ? (clickedPreview ? event.clientX : bounds.left + bounds.width / 2)
+      : (clickedPreview ? event.clientY : bounds.top + bounds.height / 2)
     let nearest = 0
     let distance = Infinity
     for (const image of viewport.querySelectorAll('img')) {
       const box = image.getBoundingClientRect()
-      const delta = Math.max(box.top - y, y - box.bottom, 0)
+      const delta = horizontal
+        ? Math.max(box.left - point, point - box.right, 0)
+        : Math.max(box.top - point, point - box.bottom, 0)
       if (delta < distance) {
         nearest = Number(image.dataset.shotIndex)
         distance = delta
@@ -43,7 +49,7 @@ function ProjectCard({ project }: { project: CaseStudy }) {
         </h2>
         <p className="case-study-card__summary">{project.summary}</p>
       </div>
-      <ScreenshotReel screenshots={screenshots} suspended={openIndex !== null} />
+      <ScreenshotReel screenshots={screenshots} horizontalPreview={horizontal} suspended={openIndex !== null} />
       {openIndex !== null && (
         <ProjectGallery title={project.title} screenshots={screenshots} startIndex={openIndex} onClose={() => {
           setOpenIndex(null)
@@ -55,6 +61,8 @@ function ProjectCard({ project }: { project: CaseStudy }) {
 }
 
 export default function ProjectsGrid() {
+  const phone = useIsPhone()
+
   return (
     <section className="pgrid pgrid--case-studies" aria-labelledby="projects-title">
       <header className="pgrid__head">
@@ -66,7 +74,7 @@ export default function ProjectsGrid() {
       <div className="home__glass pgrid__glass">
         <span className="pgrid__hint" aria-hidden="true"><CursorClick size={15} /> Open a project</span>
         <div className="bento--case-studies">
-          {caseStudies.map(project => <ProjectCard key={project.id} project={project} />)}
+          {caseStudies.map(project => <ProjectCard key={project.id} project={project} phone={phone} />)}
         </div>
       </div>
     </section>
